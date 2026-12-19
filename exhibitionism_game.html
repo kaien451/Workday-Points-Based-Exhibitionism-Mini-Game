@@ -9,11 +9,12 @@
   --bg:#120d1c; --card:#1d1530; --card2:#251b3d; --line:#352a52;
   --pink:#ff4d7d; --pink2:#ff8ab0; --gold:#ffc94d; --green:#58e08a;
   --red:#ff6b6b; --txt:#f1eaf9; --dim:#9d8bb8;
+  --topbar-h:64px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0; padding:0;}
-body{background:var(--bg); color:var(--txt); font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif; padding-bottom:130px; padding-top:64px; touch-action:manipulation;}
-#topbar{position:fixed; top:0; left:0; right:0; z-index:50; background:linear-gradient(180deg,#241a3a,#1a1330); border-bottom:1px solid var(--line); padding:10px 14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+body{background:var(--bg); color:var(--txt); font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif; padding-bottom:calc(130px + env(safe-area-inset-bottom)); padding-top:var(--topbar-h,64px); touch-action:manipulation;}
+#topbar{position:fixed; top:0; left:0; right:0; z-index:50; background:linear-gradient(180deg,#241a3a,#1a1330); border-bottom:1px solid var(--line); padding:calc(10px + env(safe-area-inset-top)) 14px 10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
 .top-day{color:var(--dim); font-size:13px;}
 .top-pts{font-size:22px; font-weight:900; color:var(--gold); margin-left:auto;}
 .top-pen{color:var(--red); font-weight:700; font-size:13px;}
@@ -69,7 +70,7 @@ main{max-width:560px; margin:0 auto; padding:12px;}
 .modal-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; max-width:430px; width:100%; max-height:82vh; overflow:auto;}
 .modal-card h3{margin:0 0 10px; color:var(--pink2);}
 .modal-card p{font-size:14px; line-height:1.7;}
-#toastBox{position:fixed; top:66px; left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:max-content; max-width:92vw;}
+#toastBox{position:fixed; top:calc(var(--topbar-h,64px) + 6px); left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:max-content; max-width:92vw;}
 .toast{background:#2a2042; border:1px solid var(--pink); color:var(--txt); border-radius:10px; padding:8px 16px; font-size:13px; animation:tin .25s; box-shadow:0 6px 20px rgba(0,0,0,.5); line-height:1.5;}
 .toast.out{opacity:0; transition:opacity .4s;}
 @keyframes tin{from{opacity:0; transform:translateY(-8px);}to{opacity:1;}}
@@ -89,9 +90,13 @@ footer.note{text-align:center; color:#6d5b88; font-size:11px; padding:18px; line
 .age-box .row{display:flex; gap:10px;}
 .age-box .btn{flex:1; padding:12px 8px;}
 .age-remember{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:14px; color:var(--dim); font-size:12px; cursor:pointer;}
+#penBar:empty{display:none;}
+/* 结算后任务区视觉锁定（真正的操作保护在脚本 act() 中） */
+.locked .btn, .locked .chip{opacity:.45; pointer-events:none;}
+.locked .btn.sel, .locked .chip.sel{opacity:.7;}
 /* 水印 */
-#watermark{position:fixed; right:8px; bottom:64px; z-index:40; font-size:11px; color:rgba(255,255,255,.26); letter-spacing:2px; pointer-events:none; user-select:none;}
-#penBar{position:sticky; top:56px; z-index:49; background:linear-gradient(180deg,#3a1524,#2a0f1a); border-bottom:1px solid var(--red); padding:6px 12px; max-width:560px; margin:0 auto; box-sizing:border-box;}
+#watermark{position:fixed; right:8px; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:40; font-size:11px; color:rgba(255,255,255,.26); letter-spacing:2px; pointer-events:none; user-select:none;}
+#penBar{position:sticky; top:var(--topbar-h,64px); z-index:49; background:linear-gradient(180deg,#3a1524,#2a0f1a); border-bottom:1px solid var(--red); padding:6px 12px; max-width:560px; margin:0 auto; box-sizing:border-box;}
 .penbar-h{font-size:12px; font-weight:700; color:var(--red); margin-bottom:4px; display:flex; align-items:center; gap:6px;}
 .pen-item{display:flex; align-items:center; gap:6px; font-size:12px; padding:3px 0; border-bottom:1px dashed rgba(255,108,108,.25);}
 .pen-item:last-child{border-bottom:none;}
@@ -103,7 +108,7 @@ footer.note{text-align:center; color:#6d5b88; font-size:11px; padding:18px; line
 .pen-x{background:transparent; border:1px solid var(--red); color:var(--red); border-radius:6px; padding:2px 8px; font-size:11px; cursor:pointer; white-space:nowrap;}
 .pen-toggle{background:transparent; border:none; color:var(--red); font-size:11px; cursor:pointer; text-decoration:underline;}
 .set-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0; flex-wrap:wrap; font-size:13px;}
-.modal-card input{background:var(--card2); border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:6px 8px; font-size:13px; flex:1; min-width:0;}
+.modal-card input{background:var(--card2); border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:6px 8px; font-size:16px; flex:1; min-width:0;}
 </style>
 </head>
 <body>
@@ -121,12 +126,13 @@ footer.note{text-align:center; color:#6d5b88; font-size:11px; padding:18px; line
 <main>
   <details class="rules">
     <summary>📜 规则速览（点击展开）</summary>
+    <p class="hint" style="margin-top:8px">速览只用于快速回忆；具体任务与计分以各任务卡片和结算结果为准。积分最低为 0，任何扣分超过当前积分的部分不会生效。</p>
     <p>① 服装自选：掷三次骰子分别决定上装/下装/内搭，点数对应积分 1→0 / 2→0.5 / 3→1 / 4→1.5 / 5→2 / 6→2.5，可主动选更高等级但积分不变，另有加减分选项（可重掷一次，-1分）。</p>
-    <p>② 日常任务：每项任务掷骰，积分 = 点数 × 任务系数，可主动选更高等级；失败不得分也不扣分。每完成一项日常后需检查大阴唇是否湿润（不准湿，每天至多触发一次）。</p>
+    <p>② 日常任务：每项任务掷骰，积分 = 点数 × 任务系数，可主动选更高等级；失败不得分也不扣分。每完成一项日常后需检查大阴唇是否湿润（不准湿，每天至多触发一次）；不准湿掷出 5/6 点的限时分支会从掷出结果起自动计时，到点仍未点「成功」自动判负 -1。</p>
     <p>③ 赌徒挑战：成功加分、失败扣分，每项每天至多一次，每天至多选三项。下午两点结算后部分挑战锁定。</p>
     <p>④ 条件任务：下午两点结算时 分数&lt;15 触发「专治拖延症」，&gt;22 触发「优等生的诱惑」。</p>
     <p>⑤ 全局扣分：高潮积分归零；凸点/真空嫌疑 -2；乳头/小穴被看见 -5；违规获得快感 -2（页面底部按钮）。</p>
-    <p>⑥ 最终结算：&gt;31 奖励高潮；30~23 逐级加重；&lt;23 彻底失败（次日掷骰+1，惩罚点+10）。惩罚点于每天开始时集中自选一次（完全自选、可重复选择叠加，选择即扣点、在顶部横幅持续生效，可随时放弃加回），结算时未放弃的惩罚自动完成，多天惩罚显示剩余天数。</p>
+    <p>⑥ 最终结算：31 及以上奖励高潮；30~23 逐级加重；&lt;23 彻底失败（次日掷骰+1，惩罚点+10）。惩罚点于每天开始时集中自选一次（完全自选、可重复选择叠加，选择即扣点、在顶部横幅持续生效，可随时放弃加回），结算时未放弃的惩罚自动完成，多天惩罚显示剩余天数。</p>
   </details>
 
   <section id="punishSec"></section>
@@ -176,6 +182,10 @@ footer.note{text-align:center; color:#6d5b88; font-size:11px; padding:18px; line
 /* ============ 常量 ============ */
 const PTS = [0, 0.5, 1, 1.5, 2, 2.5];
 const LS_KEY = 'gongfen_haiyan_v1';
+const STATE_VERSION = 3;
+const TIMER_TOTALS = {m5:300, w15:900, wet5:300, wet6:600, cond1:null};
+const TIMER_IDS = Object.keys(TIMER_TOTALS);
+let LOAD_WARNING = '';
 
 const CLOTH_TOP = [
   '长袖衬衫 / 短袖衬衫 + 任意薄外搭',
@@ -348,7 +358,7 @@ const COND3 = [
 /* ============ 状态 ============ */
 function defaultState(){
   return {
-    v:2, day:1, points:0, penalty:0,
+    v:STATE_VERSION, day:1, points:0, penalty:0,
     diceMod:0, prevFailMod:false, nextDayMod:false,
     clothing:{done:false, rolls:[null,null,null], picks:[null,null,null], extras:{outer:false,st:false,plug:false,heels:false}, rerollUsed:false, points:0},
     daily:{
@@ -360,9 +370,9 @@ function defaultState(){
       elevator:{done:false, roll:null, pick:null, pts:0}
     },
     gambler:{slots:[
-      {status:'empty', pool:null, idx:null},
-      {status:'empty', pool:null, idx:null},
-      {status:'empty', pool:null, idx:null}
+      {status:'empty', pool:null, idx:null, text:null},
+      {status:'empty', pool:null, idx:null, text:null},
+      {status:'empty', pool:null, idx:null, text:null}
     ]},
     twoPM:{done:false, scoreNote:null, task1:null, task2:null},
     wet:{triggered:false, finished:false, roll:null, rerollCount:0, result:'', extra:null},
@@ -371,68 +381,291 @@ function defaultState(){
     penBarExpanded:false,
     settled:false, lastResult:null,
     stats:{high:0, fail:0, orgasm:0, cloth:0, daily:{}},
-    custom:{g1:[], g2:[], g3:[]}
+    custom:{g1:[], g2:[], g3:[]},
+    timers:{}
   };
 }
-function normalize(s){
-  const d = defaultState();
-  for(const k in d){ if(s[k]===undefined) s[k]=d[k]; }
-  if(!s.clothing) s.clothing=d.clothing;
-  /* 深度修复：daily 各子任务与判定字段逐项兜底，防止旧档/半损坏存档崩溃 */
-  for(const k in d.daily){
-    if(!s.daily[k] || typeof s.daily[k]!=='object'){ s.daily[k] = d.daily[k]; continue; }
-    const t = s.daily[k], dd = d.daily[k];
-    for(const f in dd){ if(t[f]===undefined) t[f] = dd[f]; }
-    if(dd.checks){
-      if(!t.checks || typeof t.checks!=='object') t.checks = Object.assign({}, dd.checks);
-      else for(const c in dd.checks){ if(t.checks[c]===undefined) t.checks[c] = dd.checks[c]; }
-    }
+/* ============ 存档校验与旧档迁移（唯一入口） ============ */
+function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
+function asBool(v, def){
+  if(typeof v === 'boolean') return v;
+  if(v === 0 || v === 1) return v === 1;
+  return def === true;
+}
+function asInt(v, def, min, max){
+  let n = Number(v);
+  if(!Number.isFinite(n)) return def;
+  n = Math.floor(n);
+  if(min != null) n = Math.max(min, n);
+  if(max != null) n = Math.min(max, n);
+  return n;
+}
+function asNum(v, def, min, max){
+  let n = Number(v);
+  if(!Number.isFinite(n)) return def;
+  if(min != null) n = Math.max(min, n);
+  if(max != null) n = Math.min(max, n);
+  return n;
+}
+function asRoll(v){
+  const n = Number(v);
+  return (Number.isInteger(n) && n >= 1 && n <= 6) ? n : null;
+}
+function asPick(v, roll){
+  if(roll == null) return null;
+  const n = Number(v);
+  if(!Number.isInteger(n) || n < roll - 1 || n > 5) return roll - 1;
+  return n;
+}
+function emptyGamblerSlot(){ return {status:'empty', pool:null, idx:null, text:null}; }
+function timerAllowed(id, state){
+  const s = state || S;
+  if(!s || s.settled) return false;
+  if(id === 'm5') return !!(s.daily && s.daily.meeting && !s.daily.meeting.done && s.daily.meeting.roll !== null && s.daily.meeting.pick === 5);
+  if(id === 'w15') return !!(s.daily && s.daily.work && !s.daily.work.done && (s.daily.work.pick === 3 || s.daily.work.pick === 5));
+  if(id === 'wet5') return !!(s.wet && s.wet.triggered && !s.wet.finished && s.wet.roll === 5);
+  if(id === 'wet6') return !!(s.wet && s.wet.triggered && !s.wet.finished && s.wet.roll === 6);
+  if(id === 'cond1') return !!(s.twoPM && s.twoPM.done && s.twoPM.task1 && s.twoPM.task1.started && !s.twoPM.task1.stopped && !s.twoPM.task1.finished);
+  return false;
+}
+function normalize(raw){
+  if(!isObj(raw)) return defaultState();
+  const src = raw;
+  const fromVersion = Number.isFinite(Number(src.v)) ? Number(src.v) : 0;
+  const out = defaultState();
+
+  /* v1 及更早：服装 picks 存的是 1~6 的等级号；从 v2 起是 0~5 的索引。
+     这里只迁移一次，当前版本（v2 及以后）不会再进入。 */
+  let legacyPicks = null;
+  if(fromVersion < 2 && isObj(src.clothing) && Array.isArray(src.clothing.picks)){
+    legacyPicks = src.clothing.picks.map(function(p){
+      if(p === null || p === undefined || p === '') return null;
+      const n = Number(p);
+      return Number.isFinite(n) ? n - 1 : null;
+    });
   }
-  if(!s.gambler || !s.gambler.slots || s.gambler.slots.length!==3) s.gambler=d.gambler;
-  if(!s.twoPM) s.twoPM=d.twoPM;
-  if(!s.wet) s.wet=d.wet;
-  if(!s.wet.extra){ s.wet.extra = null; }
-  else if(typeof s.wet.extra==='object'){
-    const e = s.wet.extra, de = {key:'commute', plan:null, roll:null, pick:null, checks:{}, mentioned:false};
-    for(const f in de){ if(e[f]===undefined) e[f]=de[f]; }
-    if(!e.checks || typeof e.checks!=='object') e.checks = {};
-  }
-  /* 统计与自定义任务兜底 */
-  if(!s.stats || typeof s.stats!=='object') s.stats = d.stats;
-  else{
-    for(const f in d.stats){ if(s.stats[f]===undefined) s.stats[f] = d.stats[f]; }
-    if(!s.stats.daily || typeof s.stats.daily!=='object') s.stats.daily = {};
-  }
-  if(!s.custom || typeof s.custom!=='object') s.custom = d.custom;
-  else{ for(const g in d.custom){ if(!Array.isArray(s.custom[g])) s.custom[g] = []; } }
-  /* 旧版惩罚条目迁移到新结构（文本与天数按 n 动态计算） */
-  if(Array.isArray(s.activePenalties)){
-    s.activePenalties = s.activePenalties.map(p=>{
-      const def = (PUNISH[p.level] && PUNISH[p.level][p.idx]) ? PUNISH[p.level][p.idx] : null;
-      const count = p.count || 1;
-      return {
-        level:p.level, idx:p.idx,
-        short: def ? def.short : (p.short || '惩罚'),
-        count: count,
-        days: def ? def.days(count) : (p.days || 1)
+
+  out.v = STATE_VERSION;
+  out.day = asInt(src.day, 1, 1);
+  out.points = Math.max(0, fmt(asNum(src.points, 0, 0)));
+  out.penalty = asInt(src.penalty, 0, 0);
+  out.diceMod = asInt(src.diceMod, 0, 0, 1);
+  out.prevFailMod = asBool(src.prevFailMod, false);
+  out.nextDayMod = asBool(src.nextDayMod, false);
+
+  /* 服装 */
+  const cSrc = isObj(src.clothing) ? src.clothing : {};
+  const rolls = [0,1,2].map(function(i){ return asRoll(Array.isArray(cSrc.rolls) ? cSrc.rolls[i] : null); });
+  const picks = [0,1,2].map(function(i){
+    const rawPick = legacyPicks ? legacyPicks[i] : (Array.isArray(cSrc.picks) ? cSrc.picks[i] : null);
+    return asPick(rawPick, rolls[i]);
+  });
+  const allRolled = rolls.every(function(r){ return r !== null; });
+  const c = out.clothing;
+  c.rolls = rolls;
+  c.picks = picks;
+  const exSrc = isObj(cSrc.extras) ? cSrc.extras : {};
+  c.extras = {
+    outer: asBool(exSrc.outer, false),
+    st: asBool(exSrc.st, false),
+    plug: asBool(exSrc.plug, false),
+    heels: asBool(exSrc.heels, false)
+  };
+  c.rerollUsed = asBool(cSrc.rerollUsed, false);
+  c.done = asBool(cSrc.done, false) && allRolled;
+  /* 不在这里钳制分数：服装小计允许为负是现有行为，先保留原值，之后单独讨论计分规则。 */
+  c.points = c.done ? asNum(cSrc.points, 0) : 0;
+
+  /* 日常任务 */
+  const dSrc = isObj(src.daily) ? src.daily : {};
+  for(const key of DAILY_ORDER){
+    const ds = isObj(dSrc[key]) ? dSrc[key] : {};
+    const d = out.daily[key];
+    const roll = asRoll(ds.roll);
+    d.roll = roll;
+    d.pick = asPick(ds.pick, roll);
+    d.done = asBool(ds.done, false) && roll !== null;
+    d.pts = d.done ? asNum(ds.pts, 0) : 0;
+    if(key === 'commute'){
+      d.plan = (ds.plan === 'car' || ds.plan === 'walk') ? ds.plan : null;
+      const ch = isObj(ds.checks) ? ds.checks : {};
+      d.checks = {
+        fold: asBool(ch.fold, false),
+        water: asBool(ch.water, false),
+        wet: asBool(ch.wet, false)
       };
-    }).filter(p=>p.level && p.idx!==undefined && p.idx!==null);
-  }
-  /* 旧版服装 picks 曾用1-6点数，统一为0-based索引 */
-  if(s.clothing && s.clothing.rolls && s.clothing.picks){
-    for(let i=0;i<3;i++){
-      const r = s.clothing.rolls[i], p = s.clothing.picks[i];
-      if(r && p!==null && p===r) s.clothing.picks[i] = p - 1;
+    }else if(key === 'work'){
+      d.mentioned = asBool(ds.mentioned, false);
+    }else if(key === 'toilet'){
+      d.drink = asBool(ds.drink, false);
+    }else if(key === 'eat'){
+      d.hide = asInt(ds.hide, 0, 0);
     }
   }
-  return s;
+
+  /* 赌徒挑战：槽位同时保存任务文本快照，删除自定义任务后也不会指向错误任务 */
+  const gSrc = (isObj(src.gambler) && Array.isArray(src.gambler.slots)) ? src.gambler.slots : [];
+  out.gambler.slots = [0,1,2].map(function(i){
+    const ss = isObj(gSrc[i]) ? gSrc[i] : null;
+    if(!ss) return emptyGamblerSlot();
+    const status = (ss.status === 'active' || ss.status === 'done' || ss.status === 'failed') ? ss.status : 'empty';
+    if(status === 'empty') return emptyGamblerSlot();
+    const pool = asInt(ss.pool, 0, 1, 3);
+    const idx = asInt(ss.idx, -1, 0);
+    if(!pool || idx < 0) return emptyGamblerSlot();
+    return {status:status, pool:pool, idx:idx, text:(typeof ss.text === 'string' && ss.text) ? ss.text : null};
+  });
+
+  /* 两点结算与条件任务 */
+  const tpSrc = isObj(src.twoPM) ? src.twoPM : {};
+  const tp = out.twoPM;
+  tp.done = asBool(tpSrc.done, false);
+  tp.scoreNote = (tpSrc.scoreNote === null || tpSrc.scoreNote === undefined) ? null : asNum(tpSrc.scoreNote, null);
+  if(tp.done && isObj(tpSrc.task1)){
+    const ts = tpSrc.task1;
+    const roll = asRoll(ts.roll);
+    const finished = asBool(ts.finished, false);
+    const started = asBool(ts.started, false) && (roll !== null || finished);
+    tp.task1 = {
+      roll: roll,
+      started: started,
+      stopped: asBool(ts.stopped, false) && started,
+      finished: finished,
+      elapsed: started ? asInt(ts.elapsed, 0, 0) : 0,
+      result: typeof ts.result === 'string' ? ts.result : ''
+    };
+  }else{
+    tp.task1 = null;
+  }
+  if(tp.done && isObj(tpSrc.task2)){
+    const ts = tpSrc.task2;
+    tp.task2 = {
+      roll: asRoll(ts.roll),
+      finished: asBool(ts.finished, false),
+      result: typeof ts.result === 'string' ? ts.result : ''
+    };
+  }else{
+    tp.task2 = null;
+  }
+  if(!tp.done) tp.scoreNote = null;
+
+  /* 不准湿 */
+  const wSrc = isObj(src.wet) ? src.wet : {};
+  const w = out.wet;
+  w.triggered = asBool(wSrc.triggered, false);
+  w.finished = asBool(wSrc.finished, false);
+  w.roll = asRoll(wSrc.roll);
+  w.rerollCount = asInt(wSrc.rerollCount, 0, 0);
+  w.result = typeof wSrc.result === 'string' ? wSrc.result : '';
+  w.extra = null;
+  if(w.roll === 1 || w.roll === 2){
+    const es = isObj(wSrc.extra) ? wSrc.extra : {};
+    const er = asRoll(es.roll);
+    if(w.roll === 1){
+      const ech = isObj(es.checks) ? es.checks : {};
+      w.extra = {
+        key: 'commute',
+        plan: (es.plan === 'car' || es.plan === 'walk') ? es.plan : null,
+        roll: er,
+        pick: asPick(es.pick, er),
+        checks: {fold:asBool(ech.fold,false), water:asBool(ech.water,false), wet:asBool(ech.wet,false)},
+        mentioned: false
+      };
+    }else{
+      w.extra = {
+        key: 'work',
+        plan: null,
+        roll: er,
+        pick: asPick(es.pick, er),
+        checks: {fold:false, water:false, wet:false},
+        mentioned: asBool(es.mentioned, false)
+      };
+    }
+  }
+
+  /* 惩罚点与生效中的惩罚 */
+  out.activePenalties = Array.isArray(src.activePenalties) ? src.activePenalties.map(function(p){
+    if(!isObj(p)) return null;
+    const level = asInt(p.level, 0, 1, 3);
+    const idx = asInt(p.idx, -1, 0);
+    const def = (level && PUNISH[level] && PUNISH[level][idx]) ? PUNISH[level][idx] : null;
+    if(!def) return null;
+    const count = asInt(p.count, 1, 1, 999);
+    return {level:level, idx:idx, short:def.short, count:count, days:def.days(count)};
+  }).filter(Boolean) : [];
+  out.punishChosen = asBool(src.punishChosen, false);
+  out.penBarExpanded = asBool(src.penBarExpanded, false);
+
+  /* 最终结算 */
+  out.settled = asBool(src.settled, false);
+  if(out.settled && isObj(src.lastResult) && typeof src.lastResult.text === 'string'){
+    out.lastResult = {
+      text: src.lastResult.text,
+      penalty: asInt(src.lastResult.penalty, 0, 0),
+      fail: asBool(src.lastResult.fail, false),
+      reward: asBool(src.lastResult.reward, false)
+    };
+  }else{
+    out.settled = false;
+    out.lastResult = null;
+  }
+
+  /* 统计 */
+  const stSrc = isObj(src.stats) ? src.stats : {};
+  out.stats.high = Math.max(0, fmt(asNum(stSrc.high, 0, 0)));
+  out.stats.fail = asInt(stSrc.fail, 0, 0);
+  out.stats.orgasm = asInt(stSrc.orgasm, 0, 0);
+  out.stats.cloth = asInt(stSrc.cloth, 0, 0);
+  out.stats.daily = {};
+  const sdSrc = isObj(stSrc.daily) ? stSrc.daily : {};
+  for(const k of DAILY_ORDER) out.stats.daily[k] = asInt(sdSrc[k], 0, 0);
+
+  /* 自定义赌徒任务 */
+  const cuSrc = isObj(src.custom) ? src.custom : {};
+  for(let p = 1; p <= 3; p++){
+    const arr = Array.isArray(cuSrc['g' + p]) ? cuSrc['g' + p] : [];
+    out.custom['g' + p] = arr.filter(function(t){ return typeof t === 'string' && t.trim(); })
+      .map(function(t){ return t.trim().slice(0, 80); })
+      .slice(0, 10);
+  }
+
+  /* 计时器：只接受白名单 id，时长以 TIMER_TOTALS 为准，并且必须仍属于当前任务状态 */
+  const tmSrc = isObj(src.timers) ? src.timers : {};
+  out.timers = {};
+  for(const id of TIMER_IDS){
+    const ts = tmSrc[id];
+    if(!isObj(ts)) continue;
+    if(!timerAllowed(id, out)) continue;
+    const total = TIMER_TOTALS[id];
+    if(total !== null){
+      const n = Number(ts.total);
+      if(!Number.isFinite(n) || n <= 0) continue;
+    }
+    let elapsedMs = asNum(ts.elapsedMs, 0, 0);
+    if(total !== null) elapsedMs = Math.min(elapsedMs, total * 1000);
+    const startedAt = (typeof ts.startedAt === 'number' && Number.isFinite(ts.startedAt)) ? ts.startedAt : null;
+    out.timers[id] = {total:total, elapsedMs:elapsedMs, startedAt:startedAt};
+  }
+
+  return out;
 }
 function load(){
+  let raw = null;
+  try{ raw = localStorage.getItem(LS_KEY); }catch(e){ return null; }
+  if(!raw) return null;
   try{
-    const raw = localStorage.getItem(LS_KEY);
-    if(!raw) return null;
-    return normalize(JSON.parse(raw));
-  }catch(e){ return null; }
+    const data = JSON.parse(raw);
+    if(!isObj(data)) throw new Error('存档根节点不是对象');
+    return normalize(data);
+  }catch(e){
+    let backed = false;
+    try{ localStorage.setItem(LS_KEY + '_corrupt', raw); backed = true; }catch(_e){}
+    LOAD_WARNING = backed ?
+      '⚠️ 原存档无法读取，已备份到本机（gongfen_haiyan_v1_corrupt），并以新档开始。' :
+      '⚠️ 原存档无法读取，备份也失败了，本次以新档开始。';
+    console.error('读档失败：', e);
+    return null;
+  }
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
 const fmt = n => Math.round(n*10)/10;
@@ -442,6 +675,10 @@ function addPoints(n){
   S.points = Math.max(0, fmt(S.points + n));
   if(S.stats && S.points > (S.stats.high||0)) S.stats.high = S.points;
   return fmt(S.points - before);
+}
+/* 只预览“加 n 分后实际会变化多少”，不修改状态；与 addPoints 使用同一套取整和 0 下限规则。 */
+function pointsDeltaPreview(n){
+  return fmt(Math.max(0, fmt(S.points + n)) - S.points);
 }
 
 let S = load() || defaultState();
@@ -454,6 +691,25 @@ function applyCustom(){
     GAMBLER[p].splice(base);
     (c['g'+p]||[]).forEach(t=>{ if(typeof t==='string' && t.trim()) GAMBLER[p].push(t.trim()); });
   }
+  hydrateGamblerSlots();
+}
+function hydrateGamblerSlots(){
+  if(!S.gambler || !Array.isArray(S.gambler.slots)){
+    S.gambler = defaultState().gambler;
+    return;
+  }
+  for(let i=0;i<3;i++){
+    const slot = S.gambler.slots[i];
+    if(!slot || slot.status === 'empty'){
+      if(slot){ slot.pool = null; slot.idx = null; slot.text = null; }
+      continue;
+    }
+    if(typeof slot.text !== 'string' || !slot.text){
+      const pool = GAMBLER[slot.pool];
+      if(pool && Number.isInteger(slot.idx) && typeof pool[slot.idx] === 'string') slot.text = pool[slot.idx];
+      else S.gambler.slots[i] = emptyGamblerSlot();
+    }
+  }
 }
 applyCustom();
 
@@ -465,6 +721,12 @@ function toast(msg){
   box.appendChild(el);
   setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),420); }, 2600);
 }
+function showLoadWarning(){
+  if(!LOAD_WARNING) return;
+  const msg = LOAD_WARNING;
+  LOAD_WARNING = '';
+  setTimeout(function(){ toast(msg); }, 250);
+}
 function showModal(html){
   document.getElementById('modal').innerHTML = `<div class="modal-card">${html}</div>`;
   document.getElementById('modal').classList.add('show');
@@ -473,19 +735,55 @@ function closeModal(){ document.getElementById('modal').classList.remove('show')
 /* ============ 撤销（最多保留5步）与震动反馈 ============ */
 const UNDO_MAX = 5;
 let UNDO = [];
-function pushUndo(label){
-  UNDO.push({label:label, json:JSON.stringify(S)});
-  if(UNDO.length > UNDO_MAX) UNDO.shift();
-}
 function undo(){
   if(!UNDO.length){ toast('没有可撤销的操作'); return; }
   const u = UNDO.pop();
-  for(const id in T) stopTimer(id);
-  S = normalize(JSON.parse(u.json));
-  applyCustom();
-  save(); render();
-  buzz(15);
-  toast(`↩️ 已撤销：${u.label}`);
+  try{
+    S = normalize(JSON.parse(u.json));
+    applyCustom();
+    pruneTimers();
+    save(); render();
+    buzz(15);
+    toast('↩️ 已撤销：' + u.label);
+  }catch(e){
+    console.error('撤销失败：', e);
+    toast('撤销失败，当前状态未改变');
+  }
+}
+/**
+ * 统一状态修改入口。
+ * 每个会改动游戏状态的操作都走这里：先留快照，再执行，然后校准计时器、写存档、重新渲染。
+ * 失败会自动回到这一步之前的状态；成功后才把快照压进撤销栈。
+ * opts.allowSettled=true：结算后仍允许的操作（惩罚选择、跨天、寸止失败 +10 等）。
+ * 注意：fn 内不要再调用 act，否则一次操作会留下两条撤销记录。
+ */
+function act(label, fn, opts){
+  opts = opts || {};
+  if(S.settled && !opts.allowSettled){
+    toast('🔒 今日已结算，需要修改请先点底部「撤销上一步」回到结算前');
+    return false;
+  }
+  const snap = JSON.stringify(S);
+  try{
+    fn();
+    pruneTimers();
+    save();
+    render();
+    UNDO.push({label:label, json:snap});
+    if(UNDO.length > UNDO_MAX) UNDO.shift();
+    return true;
+  }catch(e){
+    try{
+      S = normalize(JSON.parse(snap));
+      applyCustom();
+      pruneTimers();
+      save();
+      render();
+    }catch(_e){}
+    console.error('操作失败：' + label, e);
+    toast('操作失败，已回退这一步');
+    return false;
+  }
 }
 function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -523,8 +821,8 @@ function doRoll(cb, label){
     }
   }, 70);
 }
-/* 三连掷（服装） */
-function clothRoll(){
+/* 三连掷（服装）；结果回调沿用点击时的快照，所以一次重掷只占一步撤销 */
+function animateClothRoll(){
   showDice(3, '👗 掷三次骰子决定穿搭');
   document.getElementById('diceNote').textContent = modNote();
   const cells = document.getElementById('diceCells').children;
@@ -544,37 +842,38 @@ function clothRoll(){
     }
   }, 80);
 }
+function clothRoll(){
+  if(S.clothing.done) return;
+  if(act('服装掷骰', function(){})) animateClothRoll();
+}
 
-/* ============ 计时器 ============ */
-const T = {};
-function startTimer(id, total, onEnd){
-  stopTimer(id);
-  T[id] = {total:(total==null?null:total), left:(total==null?null:total), elapsed:0, onEnd:(onEnd||null),
-    iv:setInterval(()=>tickTimer(id),1000)};
-  renderTimers();
+/* ============ 计时器（真实时间戳 + 随存档持久化） ============ */
+const TIMER_NAMES = {m5:'开会5分钟计时', w15:'办公15分钟计时', wet5:'不准湿5分钟限时', wet6:'不准湿10分钟限时', cond1:'寸止计时'};
+const TIMER_END = {
+  wet5: function(){ wetTimeout(); },
+  wet6: function(){ wetTimeout(); }
+};
+let TIMER_TICK = null;
+function timerStore(){
+  if(!S.timers || typeof S.timers !== 'object' || Array.isArray(S.timers)) S.timers = {};
+  return S.timers;
 }
-function stopTimer(id){
-  const t = T[id]; if(!t) return {elapsed:0, left:0};
-  clearInterval(t.iv); delete T[id];
-  return {elapsed:t.elapsed, left:t.left};
+function getTimer(id){
+  const store = timerStore();
+  return Object.prototype.hasOwnProperty.call(store, id) ? store[id] : null;
 }
-function stopTimerKeep(id){
-  const r = stopTimer(id);
-  const el = document.querySelector(`[data-tid="${id}"]`);
-  if(el) el.textContent = fmtTime(r.total==null ? r.elapsed : r.left);
+function timerElapsedMs(id, now){
+  const t = getTimer(id);
+  if(!t) return 0;
+  const base = Number(t.elapsedMs) || 0;
+  const at = (now == null ? Date.now() : now);
+  return base + (t.startedAt != null ? Math.max(0, at - t.startedAt) : 0);
 }
-function tickTimer(id){
-  const t = T[id]; if(!t) return;
-  if(t.total==null){ t.elapsed++; }
-  else{
-    t.left--;
-    if(t.left<=0){
-      clearInterval(t.iv); delete T[id];
-      if(t.onEnd) t.onEnd(); else renderTimers();
-      return;
-    }
-  }
-  renderTimers();
+function timerSeconds(id){
+  const t = getTimer(id);
+  if(!t) return 0;
+  if(t.total == null) return Math.floor(timerElapsedMs(id) / 1000);
+  return Math.max(0, Math.ceil((t.total * 1000 - timerElapsedMs(id)) / 1000));
 }
 function fmtTime(sec){
   sec = Math.max(0, Math.round(sec));
@@ -582,26 +881,162 @@ function fmtTime(sec){
   return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
 }
 function renderTimers(){
-  document.querySelectorAll('[data-tid]').forEach(el=>{
+  document.querySelectorAll('[data-tid]').forEach(function(el){
     const id = el.getAttribute('data-tid');
-    const t = T[id];
-    if(t) el.textContent = t.total==null ? fmtTime(t.elapsed) : fmtTime(t.left);
+    const t = getTimer(id);
+    if(!t) return;
+    el.textContent = fmtTime(timerSeconds(id));
   });
 }
+function pruneTimers(){
+  const store = timerStore();
+  for(const id in store){
+    if(!timerAllowed(id, S)) delete store[id];
+  }
+}
+function timerStartRaw(id, total){
+  if(!timerAllowed(id, S)) return false;
+  const store = timerStore();
+  const now = Date.now();
+  const totalSec = total == null ? null : Number(total);
+  const expected = TIMER_TOTALS[id];
+  if(expected === undefined || expected !== totalSec) return false;
+  if(totalSec != null && (!Number.isFinite(totalSec) || totalSec <= 0)) return false;
+  let t = store[id];
+  if(t && t.total === totalSec){
+    if(t.startedAt != null) return false;
+    if(t.total != null && (Number(t.elapsedMs) || 0) >= t.total * 1000) t.elapsedMs = 0;
+    t.startedAt = now;
+    return true;
+  }
+  store[id] = {total:totalSec, elapsedMs:0, startedAt:now};
+  return true;
+}
+function timerPauseRaw(id){
+  const t = getTimer(id);
+  if(!t || t.startedAt == null) return false;
+  t.elapsedMs = timerElapsedMs(id);
+  if(t.total != null) t.elapsedMs = Math.min(t.elapsedMs, t.total * 1000);
+  t.startedAt = null;
+  return true;
+}
+function timerClearRaw(id){
+  const store = timerStore();
+  delete store[id];
+}
+function startTimer(id, total){
+  const t = getTimer(id);
+  if(t && t.startedAt != null) return;
+  if(!timerAllowed(id, S)) return;
+  act('开始计时：' + (TIMER_NAMES[id] || id), function(){
+    timerStartRaw(id, total);
+  });
+}
+function pauseTimer(id){
+  const t = getTimer(id);
+  if(!t || t.startedAt == null) return;
+  act('暂停计时：' + (TIMER_NAMES[id] || id), function(){
+    timerPauseRaw(id);
+  });
+}
+function tickTimers(){
+  let changed = false;
+  const expired = [];
+  const now = Date.now();
+  const store = timerStore();
+  for(const id in store){
+    const t = store[id];
+    if(!t || t.total == null || t.startedAt == null) continue;
+    const elapsed = (Number(t.elapsedMs) || 0) + Math.max(0, now - t.startedAt);
+    if(elapsed >= t.total * 1000){
+      t.elapsedMs = t.total * 1000;
+      t.startedAt = null;
+      expired.push(id);
+      changed = true;
+    }
+  }
+  if(changed) save();
+  renderTimers();
+  syncTimerTicker();
+  for(const id of expired){
+    const fn = TIMER_END[id];
+    if(typeof fn === 'function') fn();
+  }
+}
+function syncTimerTicker(){
+  const store = S.timers || {};
+  const hasRunning = Object.keys(store).some(function(id){ return store[id] && store[id].startedAt != null; });
+  if(hasRunning && TIMER_TICK === null){
+    TIMER_TICK = setInterval(tickTimers, 250);
+  }else if(!hasRunning && TIMER_TICK !== null){
+    clearInterval(TIMER_TICK);
+    TIMER_TICK = null;
+  }
+}
+function resumeTimers(){
+  pruneTimers();
+  syncTimerTicker();
+  if(TIMER_TICK !== null) tickTimers();
+}
 function timerRow(id, total, label){
-  return `<div class="row timer-row">
-    <button class="btn small" onclick="startTimer('${id}',${total==null?'null':total})">▶ 计时</button>
-    <button class="btn small" onclick="stopTimerKeep('${id}')">⏸ 停止</button>
-    <span class="tmr" data-tid="${id}">00:00</span>
-    ${label?`<span class="tag">${label}</span>`:''}
-  </div>`;
+  const t = getTimer(id);
+  const initial = t ? fmtTime(timerSeconds(id)) : (total == null ? '00:00' : fmtTime(total));
+  return '<div class="row timer-row">' +
+    '<button class="btn small" onclick="startTimer(\'' + id + '\',' + (total == null ? 'null' : total) + ')">▶ 开始/继续</button>' +
+    '<button class="btn small" onclick="pauseTimer(\'' + id + '\')">⏸ 暂停</button>' +
+    '<span class="tmr" data-tid="' + id + '">' + initial + '</span>' +
+    (label ? '<span class="tag">' + label + '</span>' : '') +
+  '</div>';
+}
+
+function timerReadout(id, total, label){
+  const t = getTimer(id);
+  const initial = t ? fmtTime(timerSeconds(id)) : (total == null ? '00:00' : fmtTime(total));
+  return '<div class="row timer-row">' +
+    '<span class="tmr" data-tid="' + id + '">' + initial + '</span>' +
+    (label ? '<span class="tag">' + label + '</span>' : '') +
+  '</div>';
+}
+/* 旧存档/导入的兜底：不准湿的 5/6 点限时任务如果还没有计时器，就现在开始；
+   旧版留下的“暂停”状态也直接恢复。若已到 0，下一拍 tickTimers 会按自动判负处理。 */
+function ensureDeadlineTimers(){
+  if(S.settled || !S.wet || !S.wet.triggered || S.wet.finished) return;
+  const id = S.wet.roll === 5 ? 'wet5' : (S.wet.roll === 6 ? 'wet6' : null);
+  if(!id) return;
+  const t = getTimer(id);
+  if(!t){
+    timerStartRaw(id, TIMER_TOTALS[id]);
+  }else if(t.startedAt == null){
+    t.startedAt = Date.now();
+  }
 }
 
 /* ============ 全局扣分 ============ */
-function gOrgasm(){ pushUndo('全局高潮归零'); S.points=0; S.stats.orgasm=(S.stats.orgasm||0)+1; save(); render(); toast('💦 高潮！当前积分归零'); }
-function gFind(){ pushUndo('凸点/真空被发现 -2'); addPoints(-2); save(); render(); toast('👀 被怀疑凸点/真空 -2'); }
-function gSee(){ pushUndo('乳头/小穴被看见 -5'); addPoints(-5); save(); render(); toast('🫣 乳头/小穴被看见 -5'); }
-function gPleasure(){ pushUndo('违规快感 -2'); addPoints(-2); save(); render(); toast('🔥 违规获得快感 -2'); }
+function gOrgasm(){
+  act('全局高潮归零', function(){
+    S.points = 0;
+    S.stats.orgasm = (S.stats.orgasm||0) + 1;
+    toast('💦 高潮！当前积分归零');
+  });
+}
+function gFind(){
+  act('凸点/真空被发现 -2', function(){
+    addPoints(-2);
+    toast('👀 被怀疑凸点/真空 -2');
+  });
+}
+function gSee(){
+  act('乳头/小穴被看见 -5', function(){
+    addPoints(-5);
+    toast('🫣 乳头/小穴被看见 -5');
+  });
+}
+function gPleasure(){
+  act('违规快感 -2', function(){
+    addPoints(-2);
+    toast('🔥 违规获得快感 -2');
+  });
+}
 
 /* ============ 惩罚清算（完全自选，可重复叠加） ============ */
 function punishShowPool(l){
@@ -622,47 +1057,54 @@ function punishShowPool(l){
 }
 function punishPickTask(l, idx){
   if(S.punishChosen || S.penalty<=0) return;
-  pushUndo('选择惩罚任务');
-  const def = PUNISH[l][idx];
-  const deduct = Math.min(PUNISH_VAL[l], S.penalty);
-  S.penalty = Math.max(0, S.penalty - deduct);
-  const exist = S.activePenalties.find(a=>a.level===l && a.idx===idx);
-  if(exist){
-    exist.count++;
-    exist.days = def.days(exist.count);
-  }else{
-    S.activePenalties.push({level:l, idx:idx, short:def.short, count:1, days:def.days(1)});
-  }
-  if(S.penalty<=0) S.punishChosen = true;
-  closeModal();
-  save(); render();
-  toast(`⛓️ 已选择「${def.short}」×${exist ? exist.count : 1}，惩罚点 -${deduct}`);
+  const def = PUNISH[l] && PUNISH[l][idx];
+  if(!def) return;
+  act('选择惩罚任务', function(){
+    const deduct = Math.min(PUNISH_VAL[l], S.penalty);
+    S.penalty = Math.max(0, S.penalty - deduct);
+    const exist = S.activePenalties.find(function(a){ return a.level===l && a.idx===idx; });
+    if(exist){
+      exist.count++;
+      exist.days = def.days(exist.count);
+    }else{
+      S.activePenalties.push({level:l, idx:idx, short:def.short, count:1, days:def.days(1)});
+    }
+    if(S.penalty<=0) S.punishChosen = true;
+    closeModal();
+    toast('⛓️ 已选择「' + def.short + '」×' + (exist ? exist.count : 1) + '，惩罚点 -' + deduct);
+  }, {allowSettled:true});
 }
 function penaltyAbandon(pi){
   const ap = S.activePenalties[pi]; if(!ap) return;
-  pushUndo('放弃惩罚任务');
   const back = PUNISH_VAL[ap.level] * ap.count;
-  S.penalty += back;
-  S.activePenalties.splice(pi,1);
-  save(); render();
-  toast(`⛓️ 已放弃「${ap.short}${ap.count>1?' ×'+ap.count:''}」，惩罚点 +${back}（顺延至明日清算）`);
+  act('放弃惩罚任务', function(){
+    S.penalty += back;
+    S.activePenalties.splice(pi,1);
+    toast('⛓️ 已放弃「' + ap.short + (ap.count>1 ? ' ×'+ap.count : '') + '」，惩罚点 +' + back + '（顺延至明日清算）');
+  }, {allowSettled:true});
 }
 function togglePenBar(){ S.penBarExpanded = !S.penBarExpanded; save(); render(); }
 
 /* ============ 服装自选 ============ */
 function clothExtra(k){
-  S.clothing.extras[k] = !S.clothing.extras[k];
-  save(); render();
+  if(!S.clothing.extras || !Object.prototype.hasOwnProperty.call(S.clothing.extras, k)) return;
+  act('服装加减分', function(){ S.clothing.extras[k] = !S.clothing.extras[k]; });
 }
 function clothReroll(){
   if(S.clothing.rerollUsed) return;
-  pushUndo('服装重掷');
-  S.clothing.rerollUsed = true;
-  S.clothing.rolls = [null,null,null]; S.clothing.picks = [null,null,null];
-  save(); render();
-  clothRoll();
+  if(act('服装重掷', function(){
+    S.clothing.rerollUsed = true;
+    S.clothing.rolls = [null,null,null];
+    S.clothing.picks = [null,null,null];
+  })) animateClothRoll();
 }
-function pickCloth(i, v){ S.clothing.picks[i] = v; save(); render(); }
+function pickCloth(i, v){
+  if(!(i >= 0 && i < 3)) return;
+  const roll = S.clothing.rolls[i];
+  if(roll == null) return;
+  if(!Number.isInteger(v) || v < roll-1 || v > 5) return;
+  act('选择服装等级', function(){ S.clothing.picks[i] = v; });
+}
 function clothSubtotal(){
   const c = S.clothing;
   let s = 0;
@@ -677,95 +1119,116 @@ function clothSubtotal(){
 function clothConfirm(){
   const c = S.clothing;
   if(c.done || c.rolls.some(v=>v===null)) return;
-  pushUndo('服装积分结算');
-  c.points = clothSubtotal();
-  addPoints(c.points);
-  c.done = true;
-  S.stats.cloth = (S.stats.cloth||0) + 1;
-  save(); render();
-  buzz(20);
-  toast(`👗 服装积分 ${fmt(c.points)} 已计入`);
+  act('服装积分结算', function(){
+    const subtotal = clothSubtotal();
+    const actual = addPoints(subtotal);
+    c.points = actual;
+    c.done = true;
+    S.stats.cloth = (S.stats.cloth||0) + 1;
+    buzz(20);
+    if(actual !== subtotal){
+      toast('👗 服装积分 ' + fmt(actual) + ' 已计入（名义小计 ' + fmt(subtotal) + '，不足部分不扣）');
+    }else{
+      toast('👗 服装积分 ' + fmt(actual) + ' 已计入');
+    }
+  });
 }
 
 /* ============ 日常任务 ============ */
 function dailyPlan(kind){
-  S.daily.commute.plan = kind;
-  save(); render();
+  if(kind !== 'car' && kind !== 'walk') return;
+  if(S.daily.commute.done) return;
+  act('选择出行方案', function(){ S.daily.commute.plan = kind; });
 }
 function dailyPlanReset(){
   const st = S.daily.commute;
-  if(st.roll!==null) return;
-  st.plan = null; save(); render();
+  if(st.roll!==null || st.done) return;
+  act('更换出行方案', function(){ st.plan = null; });
 }
 function dailyRoll(key){
-  doRoll(v=>{
-    S.daily[key].roll = v;
-    S.daily[key].pick = v-1;  /* 自动选中掷出的等级，可直接看任务内容，也可点更高等级 */
-    save(); render();
-  }, `🎲 ${DAILY_META[key].name} 掷骰`);
+  const meta = DAILY_META[key];
+  const st = S.daily[key];
+  if(!meta || !st || st.done) return;
+  if(key === 'commute' && !st.plan) return;
+  doRoll(function(v){
+    act('掷骰：' + meta.name, function(){
+      S.daily[key].roll = v;
+      S.daily[key].pick = v-1;  /* 自动选中掷出的等级，可直接看任务内容，也可点更高等级 */
+    });
+  }, '🎲 ' + meta.name + ' 掷骰');
 }
 function dailyPick(key, i){
-  S.daily[key].pick = i;
-  save(); render();
+  const st = S.daily[key];
+  if(!st || st.done || st.roll == null) return;
+  if(!Number.isInteger(i) || i < st.roll-1 || i > 5) return;
+  act('选择任务等级：' + DAILY_META[key].name, function(){ st.pick = i; });
 }
 /* 通用判定开关：勾选即时扣分、取消即时加回（日常任务与不准湿追加共用） */
 function toggleFlag(checks, flag, amount){
   checks[flag] = !checks[flag];
   addPoints(checks[flag] ? -amount : amount);
-  save(); render();
 }
 /* 一次性标记（只能开启）：即时扣分并提示 */
 function markOnce(st, flag, amount, msg){
   if(st[flag]) return;
   st[flag] = true;
   addPoints(-amount);
-  save(); render();
   toast(msg);
 }
 function dailyCheck(key, which){
-  toggleFlag(S.daily[key].checks, which, 0.5);
+  const st = S.daily[key];
+  if(!st || st.done || !st.checks) return;
+  if(!Object.prototype.hasOwnProperty.call(st.checks, which)) return;
+  act('日常判定：' + which, function(){ toggleFlag(st.checks, which, 0.5); });
 }
 function dailyDrink(){
-  S.daily.toilet.drink = !S.daily.toilet.drink;
-  save(); render();
+  const st = S.daily.toilet;
+  if(st.done) return;
+  act('喝水加分', function(){ st.drink = !st.drink; });
 }
 function eatHide(){
-  S.daily.eat.hide++;
-  addPoints(-0.5);
-  save(); render();
-  toast(`🛡️ 遮挡躲避 ×${S.daily.eat.hide}，共 -${fmt(S.daily.eat.hide*0.5)}`);
+  const st = S.daily.eat;
+  if(st.done) return;
+  act('遮挡躲避 -0.5', function(){
+    st.hide++;
+    addPoints(-0.5);
+    toast('🛡️ 遮挡躲避 ×' + st.hide + '，共 -' + fmt(st.hide*0.5));
+  });
 }
 function workMention(){
   const st = S.daily.work;
   if(st.mentioned) return;
-  pushUndo('被提及锁屏照片 -1');
-  markOnce(st, 'mentioned', 1, '📱 被提及锁屏照片 -1');
+  act('被提及锁屏照片 -1', function(){ markOnce(st, 'mentioned', 1, '📱 被提及锁屏照片 -1'); });
 }
 function dailyDone(key){
   const st = S.daily[key];
-  if(st.done) return;
+  const meta = DAILY_META[key];
+  if(!st || !meta || st.done) return;
+  if(st.roll == null) return;
   if(st.pick===null){ toast('请先选择执行等级'); return; }
-  pushUndo(`完成「${DAILY_META[key].name}」`);
-  let pts = st.roll * DAILY_META[key].coeff;
-  if(key==='toilet' && st.drink) pts += 1;
-  st.pts = fmt(pts);
-  addPoints(st.pts);
-  st.done = true;
-  S.stats.daily[key] = (S.stats.daily[key]||0) + 1;
-  save(); render();
-  buzz(20);
-  toast(`✅ ${DAILY_META[key].name} 完成 +${fmt(st.pts)}`);
-  afterDaily();
+  const ok = act('完成「' + meta.name + '」', function(){
+    let pts = st.roll * meta.coeff;
+    if(key==='toilet' && st.drink) pts += 1;
+    st.pts = fmt(pts);
+    addPoints(st.pts);
+    st.done = true;
+    S.stats.daily[key] = (S.stats.daily[key]||0) + 1;
+    buzz(20);
+    toast('✅ ' + meta.name + ' 完成 +' + fmt(st.pts));
+  });
+  if(ok) afterDaily();
 }
 function dailyFail(key){
   const st = S.daily[key];
-  if(st.done) return;
-  if(!confirm(`放弃「${DAILY_META[key].name}」？不得分也不扣分。`)) return;
-  pushUndo(`放弃「${DAILY_META[key].name}」`);
-  st.done = true; st.pts = 0;
-  save(); render();
-  toast(`放弃 ${DAILY_META[key].name}，不得分`);
-  afterDaily();
+  const meta = DAILY_META[key];
+  if(!st || !meta || st.done) return;
+  if(!confirm('放弃「' + meta.name + '」？不得分也不扣分。')) return;
+  act('放弃「' + meta.name + '」', function(){
+    st.done = true;
+    st.pts = 0;
+    toast('放弃 ' + meta.name + '，不得分');
+  });
+  /* 规则只要求“完成日常后”检查湿润，失败/放弃不再触发 */
 }
 function afterDaily(){
   if(!S.wet.triggered && !S.settled && !S.wet.finished){
@@ -775,14 +1238,16 @@ function afterDaily(){
 
 /* ============ 赌徒挑战（三槽自选） ============ */
 function gamblerAvailableTasks(pool){
-  /* 排除其他槽已选/已用的同项任务，以及两点后锁定的任务 */
-  const used = [];
-  S.gambler.slots.forEach(s=>{ if(s.pool===pool && s.idx!==null) used.push(s.idx); });
+  /* 用任务文本排除其他槽已选/已用任务，避免自定义任务增删导致索引错位 */
+  const used = new Set();
+  S.gambler.slots.forEach(function(s){
+    if(s && s.status !== 'empty' && s.pool === pool && typeof s.text === 'string') used.add(s.text);
+  });
   const locked = S.twoPM.done ? (GAMBLER_LOCKED[pool]||[]) : [];
   const arr = [];
   for(let i=0;i<GAMBLER[pool].length;i++){
-    if(used.includes(i)) continue;
     if(locked.includes(i)) continue;
+    if(used.has(GAMBLER[pool][i])) continue;
     arr.push(i);
   }
   return arr;
@@ -797,85 +1262,114 @@ function gamblerShowPool(si, pool){
   showModal(`<h3>🎰 槽${si+1} · ${pool}分任务池</h3>${list}<div class="row"><button class="btn ghost" onclick="closeModal()">取消</button></div>`);
 }
 function gamblerPickTask(si, pool, idx){
-  pushUndo(`赌徒挑战选任务（槽${si+1}）`);
-  S.gambler.slots[si] = {status:'active', pool:pool, idx:idx};
-  closeModal();
-  save(); render();
-  toast(`🎰 槽${si+1} 已选择任务，可随时完成或失败`);
+  const slot = S.gambler.slots[si];
+  if(!slot || slot.status !== 'empty') return;
+  const taskText = GAMBLER[pool] && GAMBLER[pool][idx];
+  if(typeof taskText !== 'string') return;
+  act('赌徒挑战选任务（槽' + (si+1) + '）', function(){
+    S.gambler.slots[si] = {status:'active', pool:pool, idx:idx, text:taskText};
+    closeModal();
+    toast('🎰 槽' + (si+1) + ' 已选择任务，可随时完成或失败');
+  });
 }
 function gamblerCancel(si){
-  if(S.gambler.slots[si].status!=='active') return;
-  pushUndo(`取消赌徒任务（槽${si+1}）`);
-  S.gambler.slots[si] = {status:'empty', pool:null, idx:null};
-  save(); render();
+  const slot = S.gambler.slots[si];
+  if(!slot || slot.status!=='active') return;
+  act('取消赌徒任务（槽' + (si+1) + '）', function(){
+    S.gambler.slots[si] = emptyGamblerSlot();
+  });
 }
 function gamblerResolve(si, ok){
   const slot = S.gambler.slots[si];
   if(!slot || slot.status!=='active') return;
-  pushUndo(`赌徒挑战结算（槽${si+1}）`);
-  addPoints(ok ? slot.pool : -slot.pool);
-  slot.status = ok ? 'done' : 'failed';
-  save(); render();
-  toast(ok ? `🎰 槽${si+1} 完成 +${slot.pool}` : `🎰 槽${si+1} 失败 -${slot.pool}`);
+  act('赌徒挑战结算（槽' + (si+1) + '）', function(){
+    addPoints(ok ? slot.pool : -slot.pool);
+    slot.status = ok ? 'done' : 'failed';
+    toast(ok ? '🎰 槽' + (si+1) + ' 完成 +' + slot.pool : '🎰 槽' + (si+1) + ' 失败 -' + slot.pool);
+  });
 }
 
 /* ============ 条件任务 ============ */
 function twoPM(){
   if(S.twoPM.done) return;
-  pushUndo('模拟下午两点结算');
-  S.twoPM.done = true;
-  S.twoPM.scoreNote = fmt(S.points);
-  if(S.points < 15){
-    S.twoPM.task1 = {roll:null, started:false, stopped:false, finished:false, elapsed:0, result:''};
-    toast('🕑 分数<15，触发「专治拖延症」！');
-  }else if(S.points > 22){
-    S.twoPM.task2 = {roll:null, finished:false, result:''};
-    toast('🕑 分数>22，触发「优等生的诱惑」！');
-  }else{
-    toast('🕑 分数在15~22之间，无事发生');
-  }
-  save(); render();
+  act('模拟下午两点结算', function(){
+    S.twoPM.done = true;
+    S.twoPM.scoreNote = fmt(S.points);
+    if(S.points < 15){
+      S.twoPM.task1 = {roll:null, started:false, stopped:false, finished:false, elapsed:0, result:''};
+      toast('🕑 分数<15，触发「专治拖延症」！');
+    }else if(S.points > 22){
+      S.twoPM.task2 = {roll:null, finished:false, result:''};
+      toast('🕑 分数>22，触发「优等生的诱惑」！');
+    }else{
+      toast('🕑 分数在15~22之间，无事发生');
+    }
+  });
 }
 /* 拖延症 */
-function cond1Roll(){ doRoll(v=>{ S.twoPM.task1.roll = v; save(); render(); }, '⏳ 专治拖延症掷骰'); }
-function cond1Start(){ S.twoPM.task1.started = true; save(); render(); startTimer('cond1', null); }
+function cond1Roll(){
+  if(!S.twoPM.task1 || S.twoPM.task1.roll !== null || S.twoPM.task1.finished) return;
+  doRoll(function(v){
+    if(!S.twoPM.task1 || S.twoPM.task1.finished) return;
+    act('专治拖延症掷骰', function(){ S.twoPM.task1.roll = v; });
+  }, '⏳ 专治拖延症掷骰');
+}
+function cond1Start(){
+  const t = S.twoPM.task1;
+  if(!t || t.started || t.finished || t.roll === null) return;
+  act('开始寸止计时', function(){
+    t.started = true;
+    timerStartRaw('cond1', null);
+  });
+}
 function cond1Stop(){
-  const r = stopTimer('cond1');
-  S.twoPM.task1.elapsed = r.elapsed;
-  S.twoPM.task1.stopped = true;
-  save(); render();
+  const t = S.twoPM.task1;
+  if(!t || !t.started || t.stopped || t.finished) return;
+  act('停止并结算寸止计时', function(){
+    const hasTimer = !!getTimer('cond1');
+    t.elapsed = hasTimer ? Math.floor(timerElapsedMs('cond1') / 1000) : (Number(t.elapsed) || 0);
+    t.elapsed = Math.max(0, t.elapsed);
+    t.stopped = true;
+    timerClearRaw('cond1');
+  });
 }
 function cond1Resolve(ok){
   const t = S.twoPM.task1;
   if(!t || t.finished) return;
-  stopTimer('cond1');
-  pushUndo('「专治拖延症」结算');
-  const mins = Math.ceil(t.elapsed/60);
-  if(ok){
-    const pts = fmt(-3 + 2 + 0.2*mins);
-    addPoints(pts);
-    t.result = `寸止成功，坚持 ${mins} 分钟：-3 +2 +${fmt(0.2*mins)} = ${pts} 分`;
-    toast(`✅ 寸止成功 +${pts}`);
-  }else{
-    S.points = 0;
-    S.stats.orgasm = (S.stats.orgasm||0) + 1;
-    t.result = '高潮了，积分归零';
-    toast('💦 高潮，积分归零');
-  }
-  t.finished = true;
-  save(); render();
+  act('「专治拖延症」结算', function(){
+    timerClearRaw('cond1');
+    const mins = Math.ceil((Number(t.elapsed) || 0) / 60);
+    if(ok){
+      const pts = fmt(-3 + 2 + 0.2*mins);
+      addPoints(pts);
+      t.result = '寸止成功，坚持 ' + mins + ' 分钟：-3 +2 +' + fmt(0.2*mins) + ' = ' + pts + ' 分';
+      toast('✅ 寸止成功 +' + pts);
+    }else{
+      S.points = 0;
+      S.stats.orgasm = (S.stats.orgasm||0) + 1;
+      t.result = '高潮了，积分归零';
+      toast('💦 高潮，积分归零');
+    }
+    t.finished = true;
+  });
 }
 /* 优等生 */
-function cond2Roll(){ doRoll(v=>{ S.twoPM.task2.roll = v; save(); render(); }, '🎓 优等生的诱惑掷骰'); }
+function cond2Roll(){
+  if(!S.twoPM.task2 || S.twoPM.task2.roll !== null || S.twoPM.task2.finished) return;
+  doRoll(function(v){
+    if(!S.twoPM.task2 || S.twoPM.task2.finished) return;
+    act('优等生的诱惑掷骰', function(){ S.twoPM.task2.roll = v; });
+  }, '🎓 优等生的诱惑掷骰');
+}
 function cond2Resolve(ok){
   const t = S.twoPM.task2;
   if(!t || t.finished) return;
-  pushUndo('「优等生的诱惑」结算');
-  addPoints(ok ? 1 : -1);
-  t.result = ok ? '成功 +1' : '失败 -1';
-  t.finished = true;
-  save(); render();
-  toast(ok ? '🎓 成功 +1' : '🎓 失败 -1');
+  act('「优等生的诱惑」结算', function(){
+    addPoints(ok ? 1 : -1);
+    t.result = ok ? '成功 +1' : '失败 -1';
+    t.finished = true;
+    toast(ok ? '🎓 成功 +1' : '🎓 失败 -1');
+  });
 }
 /* 不准湿 */
 function askWet(){
@@ -887,98 +1381,124 @@ function askWet(){
   </div>`);
 }
 function wetYes(){
-  closeModal();
-  S.wet.triggered = true;
-  save(); render();
-  toast('💧 湿了……触发「不准湿」！');
+  act('「不准湿」触发', function(){
+    closeModal();
+    S.wet.triggered = true;
+    toast('💧 湿了……触发「不准湿」！');
+  });
+}
+function applyWetRollResult(v){
+  if(!S.wet || S.wet.finished) return;
+  if(v===3){
+    S.wet.roll = 3;
+    S.wet.rerollCount = (S.wet.rerollCount||0)+1;
+    S.wet.extra = null;
+    toast(S.wet.rerollCount>1 ? '又是3！请再次确认重投' : '「再来一次」：请确认重投');
+  }else{
+    S.wet.roll = v;
+    S.wet.rerollCount = 0;
+    /* 点数1/2：再次开放对应的日常任务（完整执行流程） */
+    if(v===1 || v===2){
+      S.wet.extra = {
+        key: v===1 ? 'commute' : 'work',
+        plan: null, roll: null, pick: null,
+        checks: {fold:false, water:false, wet:false},
+        mentioned: false
+      };
+    }else{
+      S.wet.extra = null;
+    }
+    /* 5/6 点是限时任务：从掷出结果这一刻自动开始计时，到点未点“成功”就自动判负 */
+    if(v===5) timerStartRaw('wet5', 300);
+    else if(v===6) timerStartRaw('wet6', 600);
+  }
 }
 function wetRoll(){
-  doRoll(v=>{
-    if(v===3){
-      S.wet.roll = 3;
-      S.wet.rerollCount = (S.wet.rerollCount||0)+1;
-      save(); render();
-      toast(S.wet.rerollCount>1 ? '又是3！请再次确认重投' : '「再来一次」：请确认重投');
-    }else{
-      S.wet.roll = v;
-      S.wet.rerollCount = 0;
-      /* 点数1/2：再次开放对应的日常任务（完整执行流程） */
-      S.wet.extra = (v===1||v===2) ? {key: v===1?'commute':'work', plan:null, roll:null, pick:null, checks:{}, mentioned:false} : null;
-      save(); render();
-    }
+  doRoll(function(v){
+    if(!S.wet || S.wet.finished) return;
+    act('「不准湿」掷骰', function(){ applyWetRollResult(v); });
   }, '💧 不准湿掷骰');
 }
 function wetResolve(ok, pts){
   const w = S.wet;
   if(w.finished) return;
-  pushUndo('「不准湿」结算');
-  if(w.roll===5) stopTimer('wet5');
-  if(w.roll===6) stopTimer('wet6');
-  addPoints(ok ? pts : -1);
-  w.result = ok ? `成功 +${pts}` : '失败 -1';
-  w.finished = true;
-  save(); render();
-  toast(ok ? `💧 任务成功 +${pts}` : '💧 任务失败 -1');
+  act('「不准湿」结算', function(){
+    timerClearRaw('wet5');
+    timerClearRaw('wet6');
+    addPoints(ok ? pts : -1);
+    w.result = ok ? '成功 +' + pts : '失败 -1';
+    w.finished = true;
+    toast(ok ? '💧 任务成功 +' + pts : '💧 任务失败 -1');
+  });
 }
 /* ===== 不准湿点数1/2：再次开放对应日常任务（完整执行流程） ===== */
 function wetExtraPlan(kind){
-  const ex = S.wet.extra; if(!ex) return;
-  ex.plan = kind; save(); render();
+  const ex = S.wet.extra; if(!ex || S.wet.finished) return;
+  if(kind !== 'car' && kind !== 'walk') return;
+  act('选择再次执行的出行方案', function(){ ex.plan = kind; });
 }
 function wetExtraRoll(){
-  const ex = S.wet.extra; if(!ex || ex.roll!==null) return;
-  doRoll(v=>{
-    ex.roll = v; ex.pick = v-1;
-    save(); render();
+  const ex = S.wet.extra; if(!ex || ex.roll!==null || S.wet.finished) return;
+  doRoll(function(v){
+    if(!S.wet.extra || S.wet.finished) return;
+    act('再次执行任务掷骰', function(){
+      S.wet.extra.roll = v;
+      S.wet.extra.pick = v-1;
+    });
   }, '🎲 再次执行任务掷骰');
 }
 function wetExtraPick(i){
-  const ex = S.wet.extra; if(!ex) return;
-  ex.pick = i; save(); render();
+  const ex = S.wet.extra; if(!ex || ex.roll==null || S.wet.finished) return;
+  if(!Number.isInteger(i) || i < ex.roll-1 || i > 5) return;
+  act('选择再次执行的任务等级', function(){ ex.pick = i; });
 }
 function wetExtraCheck(which){
-  const ex = S.wet.extra; if(!ex) return;
-  toggleFlag(ex.checks, which, 0.5);
+  const ex = S.wet.extra; if(!ex || S.wet.finished || !ex.checks) return;
+  if(!Object.prototype.hasOwnProperty.call(ex.checks, which)) return;
+  act('再次执行任务判定：' + which, function(){ toggleFlag(ex.checks, which, 0.5); });
 }
 function wetExtraMention(){
-  const ex = S.wet.extra; if(!ex || ex.mentioned) return;
-  pushUndo('被提及锁屏照片 -1');
-  markOnce(ex, 'mentioned', 1, '📱 被提及锁屏照片 -1');
+  const ex = S.wet.extra;
+  if(!ex || ex.mentioned || S.wet.finished) return;
+  act('被提及锁屏照片 -1', function(){ markOnce(ex, 'mentioned', 1, '📱 被提及锁屏照片 -1'); });
 }
 function wetExtraDone(){
   const ex = S.wet.extra;
-  if(!ex || ex.pick===null || S.wet.finished) return;
-  pushUndo('「不准湿」追加任务结算');
-  const isCommute = ex.key==='commute';
-  const coeff = isCommute ? 0.8 : 1;
-  const bonus = isCommute ? 0.5 : 1;
-  /* 判定扣分（衣物未叠好/水渍/丝袜弄湿/被提及）已在勾选时即时扣除，
-     此处只结算基础分 + 额外分，避免重复扣分（与日常任务结算方式一致） */
-  const base = fmt(ex.roll * coeff);
-  const total = fmt(ex.roll * coeff + bonus);
-  addPoints(total);
-  S.stats.daily[ex.key] = (S.stats.daily[ex.key]||0) + 1;
-  S.wet.finished = true;
-  const notes = [];
-  if(isCommute){
-    if(ex.checks.fold) notes.push('衣物未叠好-0.5');
-    if(ex.checks.water) notes.push('留下水渍-0.5');
-    if(ex.checks.wet) notes.push('丝袜弄湿-0.5');
-  }else{
-    if(ex.mentioned) notes.push('被提及锁屏照片-1');
-  }
-  S.wet.result = `${isCommute?'下班路上再次执行上班路上':'立刻再次执行办公ing'}：掷出${ex.roll}点，任务结算 ${base}分 + 额外 ${bonus} = ${total}分${notes.length?`；判定扣分已即时扣除（${notes.join('、')}）`:''}`;
-  save(); render();
-  toast(`💧 不准湿完成：${total}分`);
+  if(!ex || ex.pick===null || ex.roll===null || S.wet.finished) return;
+  act('「不准湿」追加任务结算', function(){
+    const isCommute = ex.key==='commute';
+    const coeff = isCommute ? 0.8 : 1;
+    const bonus = isCommute ? 0.5 : 1;
+    const success = 1; // 不准湿任务本身的成功奖励
+    /* 判定扣分（衣物未叠好/水渍/丝袜弄湿/被提及）已在勾选时即时扣除，
+       此处只结算基础分 + 额外分 + 成功奖励，避免重复扣分。 */
+    const base = fmt(ex.roll * coeff);
+    const total = fmt(ex.roll * coeff + bonus + success);
+    addPoints(total);
+    S.stats.daily[ex.key] = (S.stats.daily[ex.key]||0) + 1;
+    S.wet.finished = true;
+    const notes = [];
+    if(isCommute){
+      if(ex.checks.fold) notes.push('衣物未叠好-0.5');
+      if(ex.checks.water) notes.push('留下水渍-0.5');
+      if(ex.checks.wet) notes.push('丝袜弄湿-0.5');
+    }else{
+      if(ex.mentioned) notes.push('被提及锁屏照片-1');
+    }
+    S.wet.result = (isCommute ? '下班路上再次执行上班路上' : '立刻再次执行办公ing') +
+      '：掷出' + ex.roll + '点，任务结算 ' + base + '分 + 额外 ' + bonus + ' + 成功 ' + success + ' = ' + total + '分' +
+      (notes.length ? '；判定扣分已即时扣除（' + notes.join('、') + '）' : '');
+    toast('💧 不准湿完成：' + total + '分');
+  });
 }
 function wetExtraFail(){
   if(S.wet.finished) return;
-  pushUndo('「不准湿」追加任务失败');
-  addPoints(-1);
-  S.wet.finished = true;
-  S.wet.result = '再次执行任务失败，-1分';
-  save(); render();
-  toast('💧 不准湿失败 -1');
+  act('「不准湿」追加任务失败', function(){
+    addPoints(-1);
+    S.wet.finished = true;
+    S.wet.result = '再次执行任务失败，-1分';
+    toast('💧 不准湿失败 -1');
+  });
 }
 function renderWetExtra(){
   const ex = S.wet.extra;
@@ -1023,7 +1543,7 @@ function renderWetExtra(){
       html += `<div class="row"><button class="btn warn" onclick="wetExtraMention()">被别人提及过锁屏照片 (-1)</button></div>`;
     }
     html += `<div class="row">
-      <button class="btn primary" onclick="wetExtraDone()">✅ 完成结算（含额外 +${bonus}）</button>
+      <button class="btn primary" onclick="wetExtraDone()">✅ 完成结算（额外 +${bonus} + 成功 +1）</button>
       <button class="btn warn" onclick="wetExtraFail()">❌ 失败 (-1)</button></div>`;
   }
   html += `</div>`;
@@ -1032,41 +1552,46 @@ function renderWetExtra(){
 function wetConfirm4(){
   const w = S.wet;
   if(w.finished) return;
-  pushUndo('「不准湿」点数4生效');
-  S.diceMod += 1;
-  addPoints(1);
-  w.result = '今天剩余掷骰点数 +1（6点封顶）';
-  w.finished = true;
-  save(); render();
-  toast('🎲 今日剩余掷骰点数 +1（封顶6），积分 +1');
+  act('「不准湿」点数4生效', function(){
+    S.diceMod = Math.min(1, (Number(S.diceMod)||0) + 1);
+    addPoints(1);
+    w.result = '今天剩余掷骰点数 +1（6点封顶）';
+    w.finished = true;
+    toast('🎲 今日剩余掷骰点数 +1（封顶6），积分 +1');
+  });
 }
 function wetTimeout(){
-  if(S.wet.finished) return;
-  pushUndo('「不准湿」超时判负');
-  addPoints(-1);
-  S.wet.result = '十分钟超时，失败 -1';
-  S.wet.finished = true;
-  save(); render();
-  toast('⏰ 十分钟超时！「不准湿」失败 -1');
+  const w = S.wet;
+  if(w.finished) return;
+  const label = w.roll === 5 ? '五分钟' : '十分钟';
+  act('「不准湿」' + label + '超时判负', function(){
+    timerClearRaw('wet5');
+    timerClearRaw('wet6');
+    addPoints(-1);
+    w.result = label + '超时，失败 -1';
+    w.finished = true;
+    toast('⏰ ' + label + '超时！「不准湿」失败 -1');
+  });
 }
 /* 不准湿点数6：寸止中高潮，积分归零（与全局高潮规则一致） */
 function wetOrgasm(){
   const w = S.wet;
   if(w.finished) return;
-  pushUndo('「不准湿」高潮归零');
-  if(w.roll===6) stopTimer('wet6');
-  S.points = 0;
-  S.stats.orgasm = (S.stats.orgasm||0) + 1;
-  w.result = '高潮了，积分归零';
-  w.finished = true;
-  save(); render();
-  toast('💦 高潮，积分归零');
+  act('「不准湿」高潮归零', function(){
+    timerClearRaw('wet5');
+    timerClearRaw('wet6');
+    S.points = 0;
+    S.stats.orgasm = (S.stats.orgasm||0) + 1;
+    w.result = '高潮了，积分归零';
+    w.finished = true;
+    toast('💦 高潮，积分归零');
+  });
 }
 
 /* ============ 最终结算 ============ */
 function doSettle(){
   if(S.settled) return;
-  pushUndo('最终结算');
+  act('最终结算', function(){
   const p = S.points;
   let r = {text:'', penalty:0, fail:false};
   if(p >= 31){ r.text = `🎉 最终分数 ${fmt(p)} ≥31：奖励允许高潮！`; r.reward = true; }
@@ -1091,35 +1616,36 @@ function doSettle(){
     S.activePenalties = remain;
     if(remain.length) toast(`⛓️ 有 ${remain.length} 项惩罚继续生效（剩余天数已更新）`);
   }
+  S.timers = {};
   S.settled = true;
   S.lastResult = r;
-  save(); render();
   toast('🏁 已结算');
+  });
 }
 function zcFail(){
-  pushUndo('寸止失败 +10');
-  S.penalty += 10;
-  save(); render();
-  toast('💔 寸止失败，惩罚点 +10');
+  act('寸止失败 +10', function(){
+    S.penalty += 10;
+    toast('💔 寸止失败，惩罚点 +10');
+  }, {allowSettled:true});
 }
 function nextDay(){
-  pushUndo(`进入第 ${S.day+1} 天`);
-  for(const id in T) stopTimer(id);
-  S.prevFailMod = S.nextDayMod;
-  S.nextDayMod = false;
-  S.day++;
-  S.points = 0;
-  S.clothing = defaultState().clothing;
-  S.daily = defaultState().daily;
-  S.gambler = defaultState().gambler;
-  S.twoPM = {done:false, scoreNote:null, task1:null, task2:null};
-  S.wet = {triggered:false, finished:false, roll:null, rerollCount:0, result:'', extra:null};
-  S.punishChosen = false;
-  S.settled = false;
-  S.lastResult = null;
-  S.diceMod = 0;
-  save(); render();
-  toast(`🌅 第 ${S.day} 天开始${S.penalty>0?'，需先清算惩罚点！':''}`);
+  act('进入第 ' + (S.day+1) + ' 天', function(){
+    S.prevFailMod = S.nextDayMod;
+    S.nextDayMod = false;
+    S.day++;
+    S.points = 0;
+    S.clothing = defaultState().clothing;
+    S.daily = defaultState().daily;
+    S.gambler = defaultState().gambler;
+    S.twoPM = {done:false, scoreNote:null, task1:null, task2:null};
+    S.wet = {triggered:false, finished:false, roll:null, rerollCount:0, result:'', extra:null};
+    S.punishChosen = false;
+    S.settled = false;
+    S.lastResult = null;
+    S.diceMod = 0;
+    S.timers = {};
+    toast('🌅 第 ' + S.day + ' 天开始' + (S.penalty>0 ? '，需先清算惩罚点！' : ''));
+  }, {allowSettled:true});
 }
 
 /* ============ 设置 ============ */
@@ -1160,14 +1686,24 @@ function openSettings(){
   <div class="set-row"><button class="btn warn" onclick="if(confirm('确定重置全部数据？此操作不可恢复！'))resetAll()">🧹 重置全部数据</button></div>
   <div class="set-row"><button class="btn ghost" onclick="closeModal()">关闭</button></div>`);
 }
-function adjPoints(d){ addPoints(d); save(); render(); }
-function adjPenalty(d){ S.penalty = Math.max(0, S.penalty + d); save(); render(); }
-function togglePrevFail(){ S.prevFailMod = !S.prevFailMod; save(); render(); openSettings(); }
-function toggleDiceMod(){ S.diceMod = S.diceMod ? 0 : 1; save(); render(); openSettings(); }
+function adjPoints(d){
+  act('手动调整积分 ' + d, function(){ addPoints(d); });
+}
+function adjPenalty(d){
+  act('手动调整惩罚点 ' + d, function(){ S.penalty = Math.max(0, S.penalty + d); });
+}
+function togglePrevFail(){
+  if(act('切换昨日失败掷骰修正', function(){ S.prevFailMod = !S.prevFailMod; })) openSettings();
+}
+function toggleDiceMod(){
+  if(act('切换今日掷骰修正', function(){ S.diceMod = S.diceMod ? 0 : 1; })) openSettings();
+}
 function resetAll(){
-  localStorage.removeItem(LS_KEY);
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
   UNDO = [];
-  S = defaultState(); applyCustom(); save(); render();
+  S = defaultState();
+  applyCustom();
+  save(); render();
   closeModal();
   toast('🧹 已重置全部数据');
 }
@@ -1185,40 +1721,51 @@ function importSave(input){
   const f = input.files && input.files[0];
   if(!f) return;
   const reader = new FileReader();
-  reader.onload = e=>{
+  reader.onload = function(e){
     try{
       const data = JSON.parse(e.target.result);
-      if(!data || typeof data!=='object' || typeof data.day!=='number'){ toast('✗ 存档文件格式无效'); return; }
+      if(!isObj(data) || typeof data.day !== 'number' || !Number.isFinite(data.day)){
+        toast('✗ 存档文件格式无效');
+        return;
+      }
       if(!confirm('导入将覆盖当前存档，确定继续？')) return;
-      for(const id in T) stopTimer(id);
       UNDO = [];
       S = normalize(data);
       applyCustom();
+      ensureDeadlineTimers();
       save(); render(); closeModal();
       toast('📥 存档导入成功');
-    }catch(err){ toast('✗ 存档文件解析失败'); }
+    }catch(err){
+      toast('✗ 存档文件解析失败');
+    }
   };
   reader.readAsText(f);
   input.value = '';
 }
 function customAdd(p){
+  if(!(p >= 1 && p <= 3)) return;
   const inp = document.getElementById('customInput'+p);
-  const v = (inp ? inp.value : '').trim();
+  const v = (inp ? inp.value : '').trim().slice(0, 80);
   if(!v){ toast('请输入任务文案'); return; }
-  const arr = S.custom['g'+p] || (S.custom['g'+p]=[]);
-  if(arr.length >= 10){ toast('每个池最多10条自定义'); return; }
-  arr.push(v);
-  applyCustom(); save(); render();
-  openSettings();
-  toast(`🎨 已添加 ${p}分池自定义任务`);
+  const arr = S.custom && S.custom['g'+p];
+  if(!arr || arr.length >= 10){ toast('每个池最多10条自定义'); return; }
+  const ok = act('添加自定义赌徒任务', function(){
+    S.custom['g'+p].push(v);
+    applyCustom();
+    toast('🎨 已添加 ' + p + '分池自定义任务');
+  }, {allowSettled:true});
+  if(ok) openSettings();
 }
 function customDel(p, i){
-  const arr = S.custom['g'+p] || [];
-  if(!arr[i]) return;
-  arr.splice(i,1);
-  applyCustom(); save(); render();
-  openSettings();
-  toast('🎨 已删除自定义任务');
+  if(!(p >= 1 && p <= 3)) return;
+  const arr = S.custom && S.custom['g'+p];
+  if(!arr || !arr[i]) return;
+  const ok = act('删除自定义赌徒任务', function(){
+    S.custom['g'+p].splice(i, 1);
+    applyCustom();
+    toast('🎨 已删除自定义任务');
+  }, {allowSettled:true});
+  if(ok) openSettings();
 }
 function openStats(){
   const s = S.stats || {};
@@ -1249,7 +1796,20 @@ function render(){
   document.getElementById('gamblerSec').innerHTML = renderGambler();
   document.getElementById('condSec').innerHTML = renderCond();
   document.getElementById('settleSec').innerHTML = renderSettle();
+  const locked = !!S.settled;
+  ['clothSec','dailySec','gamblerSec','condSec'].forEach(function(id){
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('locked', locked);
+  });
   renderTimers();
+  syncTopbarHeight();
+  syncTimerTicker();
+}
+function syncTopbarHeight(){
+  const bar = document.getElementById('topbar');
+  if(!bar) return;
+  const h = Math.max(40, Math.ceil(bar.getBoundingClientRect().height));
+  document.documentElement.style.setProperty('--topbar-h', h + 'px');
 }
 function renderTop(){
   document.getElementById('topDay').textContent = `📅 第${S.day}天`;
@@ -1285,7 +1845,7 @@ function renderPenBar(){
     const def = PUNISH[p.level] && PUNISH[p.level][p.idx];
     const totalDays = def ? def.days(p.count) : (p.days || 1);
     const daysText = totalDays>1 ? `剩余 ${p.days} 天` : (p.count>1 ? `×${p.count}（当日完成）` : '生效至今日');
-    html += `<div class="pen-item"><span class="pen-t clickable" onclick="penShowDetail(${i})">${p.short}${p.count>1?' ×'+p.count:''} <span class="pen-eye">👁查看</span></span><span class="pen-d">${daysText}</span><button class="pen-x" onclick="penaltyAbandon(${i})">✖放弃</button></div>`;
+    html += `<div class="pen-item"><span class="pen-t clickable" onclick="penShowDetail(${i})">${esc(p.short)}${p.count>1?' ×'+p.count:''} <span class="pen-eye">👁查看</span></span><span class="pen-d">${daysText}</span><button class="pen-x" onclick="penaltyAbandon(${i})">✖放弃</button></div>`;
   });
   return html;
 }
@@ -1297,9 +1857,9 @@ function penShowDetail(pi){
   const totalDays = def ? def.days(p.count) : (p.days || 1);
   const daysText = totalDays>1 ? `剩余 ${p.days} 天` : (p.count>1 ? `×${p.count}（当日完成）` : '生效至今日');
   const back = PUNISH_VAL[p.level] * p.count;
-  showModal(`<h3>⛓️ ${p.short}${p.count>1?' ×'+p.count:''}</h3>
+  showModal(`<h3>⛓️ ${esc(p.short)}${p.count>1?' ×'+p.count:''}</h3>
   <div class="row" style="margin:6px 0"><span class="tag">${daysText}</span><span class="tag">共扣惩罚点 ${back}</span></div>
-  <div class="task-text">${text}</div>
+  <div class="task-text">${esc(text)}</div>
   <div class="row">
     <button class="btn warn" onclick="penaltyAbandon(${pi});closeModal()">✖放弃（惩罚点 +${back}）</button>
     <button class="btn ghost" onclick="closeModal()">关闭</button></div>`);
@@ -1321,7 +1881,13 @@ function renderCloth(){
     if(c.extras.plug) ex.push('🔌 出门塞肛塞(+1)');
     if(c.extras.heels) ex.push('👠 鞋跟>5cm(+1)');
     if(ex.length) html += `<div class="done-line">额外：${ex.join('、')}</div>`;
-    html += `<div class="total-line">服装合计：${fmt(c.points)} 分</div></div>`;
+    const nominal = clothSubtotal();
+    const actual = fmt(c.points);
+    html += `<div class="total-line">服装合计：${actual} 分</div>`;
+    if(fmt(nominal) !== actual){
+      html += `<div class="hint">名义小计 ${fmt(nominal)} 分，实际入账 ${actual} 分（不足部分不扣，积分不会低于 0）。</div>`;
+    }
+    html += `</div>`;
     return html;
   }
   if(c.rolls[0]===null){
@@ -1351,7 +1917,12 @@ function renderCloth(){
     <button class="chip ${c.extras.plug?'sel':''}" onclick="clothExtra('plug')">🔌 出门塞肛塞 +1</button>
     <button class="chip ${c.extras.heels?'sel':''}" onclick="clothExtra('heels')">👠 鞋跟>5cm +1</button>
   </div></div>`;
-  html += `<div class="total-line">服装小计：${fmt(clothSubtotal())} 分</div>`;
+  const nominal = clothSubtotal();
+  const preview = pointsDeltaPreview(nominal);
+  html += `<div class="total-line">服装小计：${fmt(nominal)} 分</div>`;
+  if(fmt(preview) !== fmt(nominal)){
+    html += `<div class="hint">当前积分只有 ${fmt(S.points)} 分；按“积分不会低于 0”规则，本套服装确认后实际只会扣 ${fmt(-preview)} 分。</div>`;
+  }
   html += `<div class="row"><button class="btn primary big" onclick="clothConfirm()">✅ 确认服装并计入积分</button></div>`;
   html += `</div>`;
   return html;
@@ -1467,7 +2038,7 @@ function gamblerSlot(si){
     html += `</div>`;
     html += `<div class="hint">点击分值池，从列表中选择一项任务</div>`;
   }else if(slot.status==='active'){
-    html += `<div class="task-text">${esc(GAMBLER[slot.pool][slot.idx])}</div>`;
+    html += `<div class="task-text">${esc(slot.text || '')}</div>`;
     if(S.twoPM.done && (GAMBLER_LOCKED[slot.pool]||[]).includes(slot.idx)){
       html += `<div class="hint">⏳ 该任务已过下午两点，但两点前已选中的不受影响，可继续执行。</div>`;
     }
@@ -1476,7 +2047,7 @@ function gamblerSlot(si){
       <button class="btn warn" onclick="gamblerResolve(${si},0)">❌ 失败 (-${slot.pool})</button>
       <button class="btn ghost" onclick="gamblerCancel(${si})">取消选择</button></div>`;
   }else{
-    html += `<div class="task-text">${esc(GAMBLER[slot.pool][slot.idx])}</div>`;
+    html += `<div class="task-text">${esc(slot.text || '')}</div>`;
     html += `<div class="log-line">${slot.status==='done'?`✅ 完成 +${slot.pool}`:slot.status==='failed'?`❌ 失败 -${slot.pool}`:'已结算'}</div>`;
   }
   html += `</div>`;
@@ -1515,7 +2086,7 @@ function renderCond(){
     html += `</div>`;
   }
   if(t1 && t1.finished){
-    html += `<div class="done-line">⏳ 专治拖延症：${t1.result}</div>`;
+    html += `<div class="done-line">⏳ 专治拖延症：${esc(t1.result)}</div>`;
   }
   /* 优等生的诱惑 */
   const t2 = S.twoPM.task2;
@@ -1532,7 +2103,7 @@ function renderCond(){
     html += `</div>`;
   }
   if(t2 && t2.finished){
-    html += `<div class="done-line">🎓 优等生的诱惑：${t2.result}</div>`;
+    html += `<div class="done-line">🎓 优等生的诱惑：${esc(t2.result)}</div>`;
   }
   /* 不准湿 */
   const w = S.wet;
@@ -1550,18 +2121,14 @@ function renderCond(){
       if(w.roll===4){
         html += `<div class="row"><button class="btn primary" onclick="wetConfirm4()">✅ 确认生效 (+1)</button></div>`;
       }else if(w.roll===6){
-        html += `<div class="row timer-row">
-          <button class="btn small" onclick="startTimer('wet6',600,wetTimeout)">▶ 开始限时</button>
-          <button class="btn small" onclick="stopTimerKeep('wet6')">⏸ 停止</button>
-          <span class="tmr" data-tid="wet6">10:00</span>
-          <span class="tag">十分钟限时（到点自动判负）</span></div>`;
-        html += `<div class="row"><button class="btn primary" onclick="wetResolve(1,1)">✅ 完成 (+1)</button>
-        <button class="btn warn" onclick="wetTimeout()">⏰ 超时 (-1)</button>
-        <button class="btn warn" onclick="wetOrgasm()">💦 高潮（积分归零）</button></div>`;
+        html += timerReadout('wet6', 600, '十分钟限时（自动计时，到点自动判负）');
+        html += '<div class="row"><button class="btn primary" onclick="wetResolve(1,1)">✅ 成功 (+1)</button>' +
+          '<button class="btn warn" onclick="wetResolve(0,1)">❌ 失败 (-1)</button>' +
+          '<button class="btn warn" onclick="wetOrgasm()">💦 高潮（积分归零）</button></div>';
       }else if(w.roll===5){
-        html += timerRow('wet5', 300, '五分钟限时');
-        html += `<div class="row"><button class="btn primary" onclick="wetResolve(1,1)">✅ 完成 (+1)</button>
-        <button class="btn warn" onclick="wetResolve(0,1)">❌ 失败 (-1)</button></div>`;
+        html += timerReadout('wet5', 300, '五分钟限时（自动计时，到点自动判负）');
+        html += '<div class="row"><button class="btn primary" onclick="wetResolve(1,1)">✅ 成功 (+1)</button>' +
+          '<button class="btn warn" onclick="wetResolve(0,1)">❌ 失败 (-1)</button></div>';
       }else if(w.roll===1 || w.roll===2){
         html += renderWetExtra();
       }
@@ -1569,7 +2136,7 @@ function renderCond(){
     html += `</div>`;
   }
   if(w.finished){
-    html += `<div class="done-line">💧 不准湿：${w.result}</div>`;
+    html += `<div class="done-line">💧 不准湿：${esc(w.result)}</div>`;
   }
   if(!w.triggered && !w.finished){
     html += `<div class="hint">💧 每完成一次日常任务后，检查大阴唇是否湿润（每天至多触发一次）。</div>`;
@@ -1581,11 +2148,12 @@ function renderSettle(){
   let html = `<div class="card"><div class="card-h"><span>🏁 最终结算与奖惩</span></div>`;
   if(!S.settled){
     html += `<div class="row"><button class="btn primary big" onclick="doSettle()">🏁 下班，最终结算</button></div>`;
-    html += `<div class="hint">＞31 奖励高潮；30 寸止3次；29 寸止4次；28 寸止4次+电话；27~23 逐级加重并加惩罚点；＜23 彻底失败（次日掷骰+1、惩罚点+10）。</div>`;
+    html += `<div class="hint">≥31 奖励高潮；30 寸止3次；29 寸止4次；28 寸止4次+电话；27~23 逐级加重并加惩罚点；＜23 彻底失败（次日掷骰+1、惩罚点+10）。</div>`;
     html += `<div class="hint">⚠️ 若两点触发的条件任务未完成，结算前请先自行处理。</div>`;
   }else{
-    html += `<div class="result-box">${S.lastResult.text}</div>`;
+    html += `<div class="result-box">${esc(S.lastResult.text)}</div>`;
     html += `<div class="hint">惩罚点（含本次结算）：${S.penalty}，明天选衣前需全部清算。</div>`;
+    html += `<div class="hint">🔒 今日任务区已锁定；如需修改，请先点底部「撤销上一步」回到结算前。</div>`;
     if(!S.lastResult.reward) html += `<div class="row"><button class="btn warn" onclick="zcFail()">💔 寸止失败（惩罚点 +10）</button></div>`;
     html += `<div class="row"><button class="btn gold big" onclick="nextDay()">🌅 进入第 ${S.day+1} 天</button></div>`;
   }
@@ -1594,7 +2162,15 @@ function renderSettle(){
 }
 
 /* ============ 启动 ============ */
+ensureDeadlineTimers();
+save();
 render();
+resumeTimers();
+(function(){
+  var bar = document.getElementById('topbar');
+  if(bar && typeof ResizeObserver !== 'undefined') new ResizeObserver(syncTopbarHeight).observe(bar);
+  window.addEventListener('resize', syncTopbarHeight);
+})();
 
 /* ============ 年龄确认门（未满18岁自动退出） ============ */
 (function(){
@@ -1609,6 +2185,7 @@ render();
   yesBtn.onclick = function(){
     try{ if(rem && rem.checked) localStorage.setItem('age18_ok', '1'); }catch(e){}
     gate.classList.add('hidden');
+    showLoadWarning();
   };
   noBtn.onclick = function(){
     var box = gate.querySelector('.age-box');
@@ -1619,6 +2196,12 @@ render();
       if(b) b.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#120d1c;color:#ff6b6b;font-weight:bold;font-size:16px">本游戏仅限年满18周岁的用户使用</div>';
     }, 1200);
   };
+})();
+
+/* 年龄门已通过（或本机记住过）时，把读档警告显示出来 */
+(function(){
+  var gate = document.getElementById('ageGate');
+  if(!gate || gate.classList.contains('hidden')) showLoadWarning();
 })();
 </script>
 </body>
