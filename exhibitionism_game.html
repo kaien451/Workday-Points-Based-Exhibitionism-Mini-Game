@@ -132,7 +132,7 @@ footer.note{text-align:center; color:#6d5b88; font-size:11px; padding:18px; line
     <p>③ 赌徒挑战：成功加分、失败扣分，每项每天至多一次，每天至多选三项。下午两点结算后部分挑战锁定。</p>
     <p>④ 条件任务：下午两点结算时 分数&lt;15 触发「专治拖延症」，&gt;22 触发「优等生的诱惑」。</p>
     <p>⑤ 全局扣分：高潮积分归零；凸点/真空嫌疑 -2；乳头/小穴被看见 -5；违规获得快感 -2（页面底部按钮）。</p>
-    <p>⑥ 最终结算：31 及以上奖励高潮；30~23 逐级加重；&lt;23 彻底失败（次日掷骰+1，惩罚点+10）。惩罚点于每天开始时集中自选一次（完全自选、可重复选择叠加，选择即扣点、在顶部横幅持续生效，可随时放弃加回），结算时未放弃的惩罚自动完成，多天惩罚显示剩余天数。</p>
+    <p>⑥ 最终结算：26 及以上奖励高潮；25~18 逐级加重；&lt;18 彻底失败（次日掷骰+1，惩罚点+10）。惩罚点于每天开始时集中自选一次（完全自选、可重复选择叠加，选择即扣点、在顶部横幅持续生效，可随时放弃加回），结算时未放弃的惩罚自动完成，多天惩罚显示剩余天数。</p>
   </details>
 
   <section id="punishSec"></section>
@@ -1594,16 +1594,16 @@ function doSettle(){
   act('最终结算', function(){
   const p = S.points;
   let r = {text:'', penalty:0, fail:false};
-  if(p >= 31){ r.text = `🎉 最终分数 ${fmt(p)} ≥31：奖励允许高潮！`; r.reward = true; }
-  else if(p >= 30){ r.text = `😌 最终分数 ${fmt(p)} ≥30：寸止3次。`; }
-  else if(p >= 29){ r.text = `😌 最终分数 ${fmt(p)} ≥29：寸止4次。`; }
-  else if(p >= 28){ r.text = `😌 最终分数 ${fmt(p)} ≥28：寸止4次，最后一次需全程和同事打电话。`; }
-  else if(p >= 27){ r.text = `😳 最终分数 ${fmt(p)} ≥27：寸止4次（最后一次全程和同事打电话）。家中必须全裸，尽可能爬行移动。惩罚点 +1`; r.penalty = 1; }
-  else if(p >= 26){ r.text = `😳 最终分数 ${fmt(p)} ≥26：寸止4次（最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。惩罚点 +2`; r.penalty = 2; }
-  else if(p >= 25){ r.text = `😨 最终分数 ${fmt(p)} ≥25：寸止4次（最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。全裸拿外卖（仅允许遮挡面部）。惩罚点 +3`; r.penalty = 3; }
-  else if(p >= 24){ r.text = `😱 最终分数 ${fmt(p)} ≥24：寸止4次（最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。全裸拿外卖（仅允许遮挡面部）。只能趴着学狗吃外卖，期间阴道塞入跳蛋并调至很有感觉的档位。惩罚点 +4`; r.penalty = 4; }
-  else if(p >= 23){ r.text = `💀 最终分数 ${fmt(p)} ≥23：寸止4次（前两次在家门口执行，最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。全裸拿外卖（仅允许遮挡面部）。只能趴着学狗吃外卖，期间阴道塞入跳蛋并调至很有感觉的档位。惩罚点 +5`; r.penalty = 5; }
-  else { r.text = `💀 最终分数 ${fmt(p)} ＜23：任务彻底失败！寸止4次（前两次在家门口执行，最后一次全程和同事打电话）。回家后需要脱至全裸才能进家门，在家中必须全裸，尽可能爬行移动；全裸拿外卖（仅允许遮挡面部）。只能趴着学狗吃外卖，期间阴道塞入跳蛋并调至很有感觉的档位。第二天每次投掷骰子点数 +1（6点封顶），惩罚点 +10。`; r.penalty = 10; r.fail = true; }
+  if(p >= 26){ r.text = `🎉 最终分数 ${fmt(p)} ≥26：奖励允许高潮！`; r.reward = true; }
+  else if(p >= 25){ r.text = `😌 最终分数 ${fmt(p)} ≥25：寸止3次。`; }
+  else if(p >= 24){ r.text = `😌 最终分数 ${fmt(p)} ≥24：寸止4次。`; }
+  else if(p >= 23){ r.text = `😌 最终分数 ${fmt(p)} ≥23：寸止4次，最后一次需全程和同事打电话。`; }
+  else if(p >= 22){ r.text = `😳 最终分数 ${fmt(p)} ≥22：寸止4次（最后一次全程和同事打电话）。家中必须全裸，尽可能爬行移动。惩罚点 +1`; r.penalty = 1; }
+  else if(p >= 21){ r.text = `😳 最终分数 ${fmt(p)} ≥21：寸止4次（最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。惩罚点 +2`; r.penalty = 2; }
+  else if(p >= 20){ r.text = `😨 最终分数 ${fmt(p)} ≥20：寸止4次（最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。全裸拿外卖（仅允许遮挡面部）。惩罚点 +3`; r.penalty = 3; }
+  else if(p >= 19){ r.text = `😱 最终分数 ${fmt(p)} ≥19：寸止4次（最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。全裸拿外卖（仅允许遮挡面部）。只能趴着学狗吃外卖，期间阴道塞入跳蛋并调至很有感觉的档位。惩罚点 +4`; r.penalty = 4; }
+  else if(p >= 18){ r.text = `💀 最终分数 ${fmt(p)} ≥18：寸止4次（前两次在家门口执行，最后一次全程和同事打电话）。回家后需脱至全裸才能进家门，家中必须全裸，尽可能爬行移动。全裸拿外卖（仅允许遮挡面部）。只能趴着学狗吃外卖，期间阴道塞入跳蛋并调至很有感觉的档位。惩罚点 +5`; r.penalty = 5; }
+  else { r.text = `💀 最终分数 ${fmt(p)} ＜18：任务彻底失败！寸止4次（前两次在家门口执行，最后一次全程和同事打电话）。回家后需要脱至全裸才能进家门，在家中必须全裸，尽可能爬行移动；全裸拿外卖（仅允许遮挡面部）。只能趴着学狗吃外卖，期间阴道塞入跳蛋并调至很有感觉的档位。第二天每次投掷骰子点数 +1（6点封顶），惩罚点 +10。`; r.penalty = 10; r.fail = true; }
   S.penalty += r.penalty;
   if(r.fail){ S.nextDayMod = true; S.stats.fail = (S.stats.fail||0) + 1; }
   /* 结算：未放弃的惩罚天数-1，归零的自动完成清理；多天惩罚继续生效 */
@@ -1778,7 +1778,7 @@ function openStats(){
   showModal(`<h3>📊 生涯统计</h3>
   <div class="set-row"><span>当前天数</span><span class="tag">第 ${S.day} 天</span></div>
   <div class="set-row"><span>历史最高积分</span><span class="tag">${fmt(s.high||0)} 分</span></div>
-  <div class="set-row"><span>任务彻底失败（＜23分）</span><span class="tag">${s.fail||0} 次</span></div>
+  <div class="set-row"><span>任务彻底失败（＜18分）</span><span class="tag">${s.fail||0} 次</span></div>
   <div class="set-row"><span>高潮次数</span><span class="tag">${s.orgasm||0} 次</span></div>
   <div class="set-row"><span>服装结算次数</span><span class="tag">${s.cloth||0} 次</span></div>
   <div class="set-row"><span>日常任务总完成</span><span class="tag">${total} 次</span></div>
@@ -2148,7 +2148,7 @@ function renderSettle(){
   let html = `<div class="card"><div class="card-h"><span>🏁 最终结算与奖惩</span></div>`;
   if(!S.settled){
     html += `<div class="row"><button class="btn primary big" onclick="doSettle()">🏁 下班，最终结算</button></div>`;
-    html += `<div class="hint">≥31 奖励高潮；30 寸止3次；29 寸止4次；28 寸止4次+电话；27~23 逐级加重并加惩罚点；＜23 彻底失败（次日掷骰+1、惩罚点+10）。</div>`;
+    html += `<div class="hint">≥26 奖励高潮；25 寸止3次；24 寸止4次；23 寸止4次+电话；22~18 逐级加重并加惩罚点；＜18 彻底失败（次日掷骰+1、惩罚点+10）。</div>`;
     html += `<div class="hint">⚠️ 若两点触发的条件任务未完成，结算前请先自行处理。</div>`;
   }else{
     html += `<div class="result-box">${esc(S.lastResult.text)}</div>`;
